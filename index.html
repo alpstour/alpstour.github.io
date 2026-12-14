@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>알프스투어 · 2027 여행 상품</title>
+<style>
+  :root {
+    --forest: #1B4332;
+    --forest-mid: #2D6A4F;
+    --forest-light: #EAF4EE;
+    --gold: #B68A35;
+    --gold-bg: #FDF8EE;
+    --bg: #F7F6F2;
+    --surface: #FFFFFF;
+    --text: #1A1E1C;
+    --text-muted: #5A6560;
+    --border: #E4E2DA;
+    --shadow: 0 6px 24px rgba(20, 40, 30, 0.07);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111614;
+      --surface: #1A211E;
+      --text: #EFF3F0;
+      --text-muted: #A2AEA8;
+      --border: #2B3631;
+      --forest-light: #1F352A;
+      --gold-bg: #2A2417;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(27, 67, 50, 0.95);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 11px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-ko { font-size: 16px; }
+  .brand-en { font-size: 10px; letter-spacing: 0.14em; opacity: 0.78; font-weight: 500; }
+  .nav-links {
+    display: none;
+    gap: 22px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.92;
+  }
+  .nav-links a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+  .tel-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  @media (min-width: 900px) { .nav-links { display: flex; gap: 18px; } }
+
+  /* Product Switcher Bar — 5개 상품 (1·2·3 주력 크게 / 4·5 작게) */
+  .prod-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .prod-bar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 11px 18px 13px;
+    display: grid;
+    gap: 9px;
+  }
+  .prod-bar-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.01em;
+  }
+  .prod-bar-head .pb-line { flex: 1; height: 1px; background: var(--border); }
+
+  .prod-primary {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 2px 2px 6px;
+    min-width: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .prod-secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (min-width: 760px) {
+    .prod-primary { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; padding-bottom: 2px; }
+  }
+
+  .prod-tab.main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    scroll-snap-align: start;
+    box-shadow: 0 4px 14px rgba(20, 40, 30, 0.07);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .prod-tab.main:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(20, 40, 30, 0.14); }
+  .pt-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #DDE6E0; }
+  .pt-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .pt-rank {
+    position: absolute; top: 7px; left: 7px;
+    display: flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #fff; color: var(--forest);
+    font-size: 12px; font-weight: 900;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  }
+  .pt-flag {
+    position: absolute; top: 7px; right: 7px;
+    font-size: 10px; font-weight: 800; letter-spacing: 0.02em;
+    color: #fff; background: rgba(27, 67, 50, 0.9);
+    padding: 3px 8px; border-radius: 999px;
+    backdrop-filter: blur(3px);
+  }
+  .pt-flag.gold { background: rgba(182, 138, 53, 0.94); }
+  .pt-body { display: block; padding: 10px 12px 12px; }
+  .pt-name { display: block; font-size: 15px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
+  .pt-sub { display: block; font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
+  .pt-price { display: block; font-size: 12.5px; font-weight: 800; color: var(--forest); margin-top: 6px; }
+  @media (prefers-color-scheme: dark) { .pt-price { color: #A9DFBF; } }
+
+  .prod-tab.main.active {
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.16), 0 10px 24px rgba(20, 40, 30, 0.14);
+  }
+  .prod-tab.main.active .pt-name::after { content: " · 보는 중"; font-size: 10.5px; font-weight: 700; color: var(--forest); }
+  @media (prefers-color-scheme: dark) {
+    .prod-tab.main.active { border-color: #52B788; }
+    .prod-tab.main.active .pt-name::after { color: #A9DFBF; }
+  }
+
+  .prod-tab.sub {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    min-width: 0;
+    transition: all 0.18s ease;
+  }
+  .prod-tab.sub:hover { border-color: var(--text-muted); }
+  .prod-tab.sub.active { background: var(--forest-light); border-color: var(--forest); }
+  @media (prefers-color-scheme: dark) { .prod-tab.sub.active { border-color: #52B788; } }
+  .pt-thumb-s { position: relative; flex-shrink: 0; width: 46px; height: 46px; border-radius: 9px; overflow: hidden; background: #DDE6E0; }
+  .pt-thumb-s img { width: 100%; height: 100%; object-fit: cover; }
+  .pt-thumb-s .pt-rank { width: 17px; height: 17px; font-size: 10px; top: 3px; left: 3px; }
+  .pt-body-s { min-width: 0; }
+  .pt-body-s .pt-name { font-size: 12.5px; }
+  .pt-body-s .pt-sub { font-size: 10.5px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* 한 장 요약 일정표(포스터) */
+  .poster-card { text-align: center; padding: 12px; }
+  .poster-img { max-width: 520px; width: 100%; margin: 0 auto; border-radius: 10px; cursor: zoom-in; box-shadow: 0 6px 20px rgba(20,40,30,0.12); }
+  .poster-cap { margin-top: 10px; font-size: 12.5px; color: var(--text-muted); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 430px;
+    display: flex;
+    align-items: flex-end;
+    color: #fff;
+    overflow: hidden;
+    background: #14281E;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    filter: brightness(0.72);
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(16,38,28,0.22) 0%, rgba(16,38,28,0.56) 45%, rgba(16,38,28,0.94) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 44px 18px 32px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(182, 138, 53, 0.92);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+  }
+  .hero h1 {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: clamp(26px, 5vw, 42px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .hero-sub {
+    font-size: clamp(14px, 2.2vw, 17px);
+    color: rgba(255,255,255,0.88);
+    max-width: 680px;
+    margin-bottom: 20px;
+  }
+  .hero-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (min-width: 720px) {
+    .hero-specs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  }
+  .spec-box {
+    background: rgba(255,255,255,0.11);
+    border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    border-radius: 12px;
+    padding: 11px 14px;
+  }
+  .spec-label { font-size: 11px; opacity: 0.78; margin-bottom: 2px; }
+  .spec-val { font-size: 14px; font-weight: 700; }
+
+  /* Container & Sections */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 26px 18px 0;
+  }
+  .section { margin-bottom: 36px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .sec-title {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sec-sub { font-size: 13px; color: var(--text-muted); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+  }
+
+  /* Overview Grid */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 820px) {
+    .overview-grid { grid-template-columns: 1.05fr 0.95fr; align-items: start; }
+  }
+  .country-chain {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 14px;
+  }
+  .c-pill {
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--forest-light);
+    color: var(--forest);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  @media (prefers-color-scheme: dark) { .c-pill { color: #A9DFBF; } }
+  .fact-list { display: grid; gap: 10px; font-size: 14px; }
+  .fact-row {
+    display: flex;
+    gap: 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+  }
+  .fact-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .fact-k { width: 82px; flex-shrink: 0; color: var(--text-muted); font-weight: 600; }
+  .fact-v { flex: 1; font-weight: 500; }
+
+  .map-card { padding: 14px; text-align: center; }
+  .map-thumb {
+    width: 100%;
+    border-radius: 10px;
+    cursor: zoom-in;
+    border: 1px solid var(--border);
+  }
+  .map-cap { margin-top: 8px; font-size: 12px; color: var(--text-muted); }
+
+  /* Photo Strip */
+  .photo-strip {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 74%;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  @media (min-width: 680px) {
+    .photo-strip {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      overflow: visible;
+    }
+  }
+  .photo-tile {
+    scroll-snap-align: start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .photo-tile img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .photo-meta { padding: 10px 12px; }
+  .photo-title { font-size: 13px; font-weight: 700; }
+  .photo-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Trekking 6 Courses */
+  .trek-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 680px) { .trek-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 980px) { .trek-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .trek-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .trek-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .trek-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--forest);
+    background: var(--forest-light);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  @media (prefers-color-scheme: dark) { .trek-num { color: #A9DFBF; } }
+  .trek-day { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+  .trek-name { font-size: 15px; font-weight: 700; }
+  .trek-info { font-size: 13px; color: var(--text-muted); }
+
+  /* Filter Chips */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .f-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .f-btn.active {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #fff;
+  }
+
+  /* Itinerary Accordion */
+  .day-list { display: grid; gap: 10px; }
+  .day-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .day-item.hidden { display: none; }
+  .day-btn {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: inherit;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .day-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .day-badge {
+    flex-shrink: 0;
+    background: var(--forest);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 8px;
+    min-width: 60px;
+    text-align: center;
+  }
+  .day-head-text { min-width: 0; }
+  .day-title { font-size: 15px; font-weight: 700; }
+  .day-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .day-chev { font-size: 13px; color: var(--text-muted); transition: transform 0.2s; flex-shrink: 0; }
+  .day-item.open .day-chev { transform: rotate(180deg); }
+  .day-body {
+    display: none;
+    padding: 0 16px 15px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .day-item.open .day-body { display: block; padding-top: 13px; }
+  .day-lines { display: grid; gap: 6px; margin-bottom: 10px; }
+  .day-meals {
+    display: inline-block;
+    font-size: 12px;
+    background: var(--gold-bg);
+    color: var(--gold);
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .day-note {
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    background: var(--bg);
+    padding: 8px 11px;
+    border-radius: 8px;
+  }
+
+  /* Two-col & Why Alps */
+  .two-col { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 720px) { .two-col { grid-template-columns: 1fr 1fr; } }
+  .three-col { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 720px) { .three-col { grid-template-columns: repeat(3, 1fr); } }
+  .inc-list { list-style: none; display: grid; gap: 8px; font-size: 14px; margin-top: 10px; }
+  .inc-list li { display: flex; gap: 8px; align-items: flex-start; }
+
+  .why-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .why-num { font-size: 12px; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+  .why-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .why-desc { font-size: 13px; color: var(--text-muted); }
+
+  /* Inquiry Card */
+  .inquiry-box {
+    background: linear-gradient(135deg, #1B4332 0%, #26543F 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 22px 20px;
+  }
+  .inquiry-box h3 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+  .inquiry-box p { font-size: 14px; opacity: 0.88; margin-bottom: 16px; }
+  .inq-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #C89B3C;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px 18px;
+    border-radius: 10px;
+  }
+
+  footer {
+    margin-top: 28px;
+    padding: 22px 18px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--text-muted);
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+
+  /* Sticky Bottom Bar */
+  .sticky-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 18px rgba(0,0,0,0.08);
+  }
+  .sticky-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .price-wrap { line-height: 1.2; }
+  .price-label { font-size: 11px; color: var(--text-muted); }
+  .price-val { font-size: 15px; font-weight: 800; color: var(--forest); }
+  @media (prefers-color-scheme: dark) { .price-val { color: #A9DFBF; } }
+  .cta-btns { display: flex; gap: 8px; }
+  .cta-call {
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .cta-ask {
+    padding: 10px 15px;
+    border-radius: 10px;
+    background: var(--forest);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(0,0,0,0.88);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-height: 90vh; max-width: 95vw; border-radius: 8px; }
+  .lb-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  /* ===== 출발 회차 (Schedule) ===== */
+  .sched-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--forest-light);
+    color: var(--forest);
+    border: 1px solid rgba(45,106,79,0.18);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+  @media (prefers-color-scheme: dark) { .sched-banner { color: #A9DFBF; border-color: rgba(169,223,191,0.22); } }
+  .sched-wrap { display: grid; gap: 12px; }
+  .sched-month {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px;
+  }
+  .sched-mlabel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .sched-mlabel span {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--forest-light);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .sched-rounds { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 560px) { .sched-rounds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 940px) { .sched-rounds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .sched-round {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 6px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 13.5px;
+  }
+  .sched-round.one { grid-column: 1 / -1; border-color: #C89B3C; background: rgba(200,155,60,0.09); }
+  .sr-dep { font-weight: 800; }
+  .sr-arrow { color: var(--text-muted); font-size: 12px; }
+  .sr-arr { font-weight: 600; color: var(--text-muted); }
+  .sr-tag {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 800;
+    color: #1E7A4C;
+    background: #E6F4EC;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  @media (prefers-color-scheme: dark) { .sr-tag { color: #8FE0B4; background: #17321F; } }
+  .sr-tag.one { color: #8A5A00; background: #FBEFD4; }
+  @media (prefers-color-scheme: dark) { .sr-tag.one { color: #F2C879; background: #3A2C12; } }
+  .sr-note { flex-basis: 100%; font-size: 11.5px; color: var(--text-muted); line-height: 1.5; }
+  .sched-note { margin-top: 10px; font-size: 12.5px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ===== Dolomiti products ===== */
+  :root { --dolo: #8C4A5B; --dolo-bg: #FBF1F2; }
+  @media (prefers-color-scheme: dark) { :root { --dolo: #E3A2B0; --dolo-bg: #2A1D21; } }
+  .prod-tab[data-prod="dolo2"].active,
+  .prod-tab[data-prod="dolo3"].active {
+    border-color: var(--dolo);
+    background: var(--dolo-bg);
+    box-shadow: 0 0 0 3px rgba(140, 74, 91, 0.16), 0 10px 24px rgba(20, 40, 30, 0.14);
+  }
+  .prod-tab[data-prod="dolo2"].active .pt-name::after,
+  .prod-tab[data-prod="dolo3"].active .pt-name::after { color: var(--dolo); }
+  .tag-dolo {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--dolo);
+    background: var(--dolo-bg);
+    padding: 3px 9px;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .meet-card { padding: 18px; }
+  .meet-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 720px) { .meet-grid { grid-template-columns: 0.75fr 1.25fr; gap: 22px; } }
+  .meet-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.02em; }
+  .meet-time {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--dolo);
+    margin-top: 4px;
+  }
+  .meet-place { font-size: 16px; font-weight: 800; margin-top: 6px; }
+  .meet-cap { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; line-height: 1.6; }
+  .price-box { display: grid; }
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 14px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .price-row:last-child { border-bottom: none; }
+  .price-row strong { font-weight: 800; font-size: 14.5px; }
+  .price-note {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    background: var(--bg);
+    padding: 10px 12px;
+    border-radius: 9px;
+    line-height: 1.6;
+  }
+  .info-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 720px) { .info-grid { grid-template-columns: 1fr 1fr; } }
+  .info-h { font-size: 14.5px; font-weight: 800; margin-bottom: 9px; color: var(--dolo); }
+  .mini-list { list-style: none; display: grid; gap: 7px; font-size: 13.5px; }
+  .mini-list li { display: flex; gap: 7px; align-items: flex-start; line-height: 1.6; }
+  .mini-list li span.b { color: var(--dolo); font-weight: 800; flex-shrink: 0; }
+  .card-strip {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  @media (min-width: 820px) {
+    .card-strip { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
+  }
+  .info-tile { scroll-snap-align: start; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .info-tile img { width: 100%; cursor: zoom-in; }
+  .info-tile .cap { padding: 9px 12px; font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+  .faq-list { display: grid; gap: 10px; }
+  .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .faq-q {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: inherit;
+    padding: 13px 15px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .faq-q .qm { color: var(--dolo); font-weight: 800; flex-shrink: 0; }
+  .faq-a { display: none; padding: 0 16px 14px 40px; font-size: 13.5px; color: var(--text-muted); line-height: 1.7; }
+  .faq-item.open .faq-a { display: block; }
+  .review-box { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .rv-score { font-family: 'Hahmlet', 'Pretendard', serif; font-size: 40px; font-weight: 800; line-height: 1; color: var(--gold); }
+  .rv-meta { font-size: 13px; color: var(--text-muted); }
+  .rv-quote {
+    margin-top: 14px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    border-left: 3px solid var(--dolo);
+    padding-left: 13px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="14.5" stroke="white" stroke-opacity="0.85" stroke-width="1.5"/>
+        <path d="M6 22L12.5 11.5L16.8 17.5L20 13.5L26 22H6Z" fill="white" fill-opacity="0.92"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-ko">알프스투어</span>
+        <span class="brand-en">ALPS TOUR · CREATOR</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#overview">상품개요</a>
+      <a href="#sched">출발일정</a>
+      <a href="#photos">하이라이트</a>
+      <a href="#itinerary">일정·코스</a>
+      <a href="#incexc">포함·불포함</a>
+      <a href="#inquiry">상담문의</a>
+    </nav>
+    <a class="tel-pill" href="tel:027525800">📞 02-752-5800</a>
+  </div>
+</header>
+
+<div class="prod-bar">
+  <div class="prod-bar-inner">
+    <div class="prod-bar-head">
+      <span>알프스투어 2027 상품 5개</span>
+      <span class="pb-line"></span>
+      <span>탭을 누르면 상품이 바뀩니다</span>
+    </div>
+
+    <div class="prod-primary">
+      <button class="prod-tab main" data-prod="dolo2" type="button">
+        <span class="pt-thumb">
+          <img src="img/dolo_hero_2.jpg" alt="돌로미티 알페 디 시우시 초원과 오돌레 봉군">
+          <span class="pt-rank">1</span>
+          <span class="pt-flag">대표 주력</span>
+        </span>
+        <span class="pt-body">
+          <span class="pt-name">돌로미티 2박 3일</span>
+          <span class="pt-sub">2027.6.8~8.2 · 15회차 · 4~7명</span>
+          <span class="pt-price">77만 원 + 현지 €900</span>
+        </span>
+      </button>
+
+      <button class="prod-tab main" data-prod="dolo3" type="button">
+        <span class="pt-thumb">
+          <img src="img/dolo_hero_3.jpg" alt="돌로미티 트레치메 세 봉우리">
+          <span class="pt-rank">2</span>
+          <span class="pt-flag">대표 주력</span>
+        </span>
+        <span class="pt-body">
+          <span class="pt-name">돌로미티 3박 4일</span>
+          <span class="pt-sub">6/18~7/30 · 5회차 · 금요일 출발</span>
+          <span class="pt-price">95만 원 + 현지 €950</span>
+        </span>
+      </button>
+
+      <button class="prod-tab main" data-prod="turkiye" type="button">
+        <span class="pt-thumb">
+          <img src="img/turkiye_cappadocia.jpg" alt="카파도키아 일출과 열기구">
+          <span class="pt-rank">3</span>
+          <span class="pt-flag gold">핵심 신상품</span>
+        </span>
+        <span class="pt-body">
+          <span class="pt-name">튀르키예 11일</span>
+          <span class="pt-sub">2027.9.7~9.17 추석연휴 · 단 1회</span>
+          <span class="pt-price">1인 670만 원 (열기구 포함)</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="prod-secondary">
+      <button class="prod-tab sub" data-prod="balkan" type="button">
+        <span class="pt-thumb-s">
+          <img src="img/balkan_dubrovnik.jpg" alt="두브로브니크 성벽">
+          <span class="pt-rank">4</span>
+        </span>
+        <span class="pt-body-s">
+          <span class="pt-name">발칸 8개국 20일</span>
+          <span class="pt-sub">2027.5.4 단 1회 · 3,370km</span>
+        </span>
+      </button>
+      <button class="prod-tab sub" data-prod="kyrgyz" type="button">
+        <span class="pt-thumb-s">
+          <img src="img/kyrgyz_alay.jpg" alt="알라이 계곡 설산">
+          <span class="pt-rank">5</span>
+        </span>
+        <span class="pt-body-s">
+          <span class="pt-name">키르기스스탄 14일</span>
+          <span class="pt-sub">2027.7.1 단 1회 · 최고 3,900m</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<section class="hero" id="heroSection"></section>
+
+<main class="container">
+  <section id="overview" class="section"></section>
+  <section id="sched" class="section"></section>
+  <section id="photos" class="section"></section>
+  <section id="trekking" class="section"></section>
+  <section id="itinerary" class="section"></section>
+  <section id="incexc" class="section"></section>
+  <section id="guide" class="section"></section>
+  <section id="faq" class="section"></section>
+  <section id="review" class="section"></section>
+
+  <section class="section">
+    <div class="sec-head">
+      <h2 class="sec-title">✨ 알프스투어가 다른 3가지 이유</h2>
+    </div>
+    <div class="three-col">
+      <div class="why-card">
+        <div class="why-num">01 · SMALL GROUP</div>
+        <div class="why-title">소그룹 정예 진행</div>
+        <div class="why-desc">대형 버스 30~40명 단체와 달리 기동력 있게 움직입니다. 돌로미티는 4~7명, 발칸·키르기스스탄·튀르키예는 12명 이하입니다.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02 · CREATOR DESIGN</div>
+        <div class="why-title">15년+ 대표 직접 기획</div>
+        <div class="why-desc">계절별 잔설·도로·고도 적응까지 직접 검증한 동선만 상품화합니다.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03 · NO SHOPPING</div>
+        <div class="why-title">노쇼핑 · 강제옵션 없음</div>
+        <div class="why-desc">숨은 옵션·쇼핑 강요 없이 처음 안내한 일정 그대로 진행합니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inquiry" class="section">
+    <div class="inquiry-box">
+      <h3>2027 알프스투어 홈페이지 시안 · 맞춤 견적</h3>
+      <p><b>1·2번 돌로미티 2박 3일·3박 4일</b>과 <b>3번 2027년 9월 튀르키예 11일</b>이 주력 상품이고, 4번 발칸 8개국 20일·5번 키르기스스탄 14일이 뒤를 잇습니다. 상단 카드를 누르면 상품이 바뀌고, 돌로미티는 반복 출발 회차를 <b>출발일정</b>에 표로 넣었습니다. 문구·요금 수정도 바로 반영해 드립니다.</p>
+      <div class="inq-actions">
+        <a class="btn-primary" href="prompt:알프스투어 홈페이지 시안 봤어요! 5개 상품 구성에서 수정할 부분을 말씀드릴게요.">✏️ 시안 피드백 보내기</a>
+        <a class="btn-ghost" href="tel:027525800">📞 02-752-5800 전화</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>주식회사 알프스투어</strong> · 대표: 전석훈 · 사업자등록번호: 106-86-93062<br>
+  본사: 서울시 종로구 인사동 5길 25 하나로빌딩 808호 · 고객센터: 02-752-5800 · 이메일: info@alpstour.kr<br>
+  입금계좌: 기업은행 033-078405-01-011 (예금주: (주)알프스투어) · Copyright ⓒ (주)알프스투어 All Rights Reserved.
+</footer>
+
+<div class="sticky-cta" id="stickyCta"></div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" type="button" aria-label="닫기">×</button>
+  <img id="lbImg" src="" alt="확대 이미지">
+</div>
+
+<script>
+const PRODUCTS = {
+  balkan: {
+    heroImg: "img/balkan_dubrovnik.jpg",
+    heroAlt: "두브로브니크 성벽과 아드리아해",
+    badge: "2027.05.04(화) 단 1회 출발 · 19박 20일",
+    title: "발칸 8개국 육로 종주",
+    sub: "슬로베니아 류블랴나에서 그리스 아테네까지 3,370km.<br>유네스코 세계유산 10곳과 5월 초에 실제로 걸을 수 있는 트레킹 6코스를 이었습니다.",
+    specs: [
+      { l: "행사 인원", v: "12명 내외 소그룹" },
+      { l: "전용 차량", v: "20~24인승 전용버스" },
+      { l: "숙박 · 식사", v: "3~4성급 19박 · 전식" },
+      { l: "항공 동선", v: "류블랴나 IN · 아테네 OUT" }
+    ],
+    routeSub: "총 3,370km 육로 이동 · 국경 통과 7회",
+    chainTitle: "방문 8개국 순서",
+    chain: ["1. 슬로베니아","2. 크로아티아","3. 보스니아","4. 세르비아","5. 몬테네그로","6. 알바니아","7. 북마케도니아","8. 그리스"],
+    facts: [
+      ["출발 회차", "2027년 5월 4일(화) 단 1회 출발 (다른 출발일 없음)"],
+      ["여행 기간", "2027년 5월 4일(화) ~ 5월 24일(월) / 현지 19박 20일"],
+      ["입출국", "인천(ICN) → 류블랴나(LJU) 입국 / 아테네(ATH) 출국"],
+      ["상품 성격", "역사·문화 탐방 + 5월 안전 트레킹 6코스 (난이도 하~중)"],
+      ["숙박 기준", "전 일정 3~4성급 호텔 2인 1실 (조식 포함)"],
+      ["특징", "노쇼핑 · 강제 옵션 없음 · 우바츠 보트·샤르간 8자 기차 포함"]
+    ],
+    sched: {
+      title: "🗓️ 2027년 출발 일정",
+      sub: "연 1회 운영 · 5월 4일(화) 인천 출발 → 5월 24일(월) 인천 도착",
+      banner: "이 상품은 <strong>2027년 5월 4일(화) 단 1회</strong>만 출발합니다. 다른 출발일은 없습니다.",
+      months: [
+        { m: "2027년 5월", rounds: [
+          { dep: "5/4(화) 인천 12:20 출발", arr: "5/24(월) 인천 09:55 도착", tag: "단 1회 · 유일 회차", one: true, note: "19박 20일 · 류블랴나 입국 / 아테네 출국 · 12명 내외 소그룹" }
+        ] }
+      ],
+      note: "출발일과 항공 스케줄은 항공사 사정에 따라 조정될 수 있습니다. 확정 전 항공편명과 시간을 다시 확인해 주세요."
+    },
+    mapImg: "img/balkan_map.png",
+    mapCap: "지도를 누르면 크게 볼 수 있습니다 (류블랴나 → 아테네)",
+    photoSub: "아드리아해부터 발칸 내륙 협곡·유적까지",
+    photos: [
+      { img: "img/balkan_bled.jpg", t: "슬로베니아 · 블레드", d: "130m 절벽 위 블레드 성과 성 마리아 섬" },
+      { img: "img/balkan_plitvice.jpg", t: "크로아티아 · 플리트비체", d: "에메랄드빛 호수와 폭포 C코스 8km" },
+      { img: "img/balkan_mostar.jpg", t: "보스니아 · 모스타르", d: "1566년 오스만 아치교 스타리 모스트" },
+      { img: "img/balkan_durmitor.jpg", t: "몬테네그로 · 두르미토르", d: "해발 1,450m 빙하호수 블랙레이크" },
+      { img: "img/balkan_kotor.jpg", t: "몬테네그로 · 코토르", d: "산 조반니 성벽 1,350계단 조망" },
+      { img: "img/balkan_ohrid.jpg", t: "북마케도니아 · 오흐리드", d: "카네오 성 요한 교회와 300만 년 호수" },
+      { img: "img/balkan_meteora.jpg", t: "그리스 · 메테오라", d: "거대 사암 기둥 위 공중 수도원" },
+      { img: "img/balkan_dubrovnik.jpg", t: "크로아티아 · 두브로브니크", d: "아드리아해 붉은 지붕 1,940m 성벽 도보" }
+    ],
+    trekTitle: "🥾 5월 초 안전 트레킹 6코스",
+    trekSub: "잔설 위험 고산 구간을 제외하고 5월에 가장 물량과 풍경이 좋은 코스만 엄선했습니다",
+    treks: [
+      { n:"코스 ①", d:"2일차 · 5/5(수)", name:"빈트가르 협곡 (슬로베니아)", info:"5.7km · 약 2시간 30분 · 난이도 하<br>융설로 수량이 가장 풍부한 협곡 목조 보드워크" },
+      { n:"코스 ②", d:"3일차 · 5/6(목)", name:"모스트니차 협곡 (슬로베니아)", info:"협곡 루프 1시간 30분 (보예 초원 확장 가능)<br>악마의 다리와 폭포를 잇는 트리글라브 쉬운 길" },
+      { n:"코스 ③", d:"5일차 · 5/8(토)", name:"플리트비체 C코스 (크로아티아)", info:"8km · 약 4시간 · 난이도 하<br>보트 횡단 + 상·하부 호수 + 벨리키 슬라프 폭포" },
+      { n:"코스 ④", d:"12일차 · 5/15(토)", name:"두르미토르 블랙레이크 (몬테네그로)", info:"3.5~4km · 약 1시간 · 해발 1,450m<br>눈 녹은 빙하호 둘레를 걷는 평탄한 숲길" },
+      { n:"코스 ⑤", d:"13일차 · 5/16(일)", name:"코토르 산 조반니 성벽 (몬테네그로)", info:"1,350계단 · 왕복 1.5~2시간 · 난이도 중<br>시원한 오전 7시 반 출발, 피오르 만 파노라마" },
+      { n:"코스 ⑥", d:"19일차 · 5/22(토)", name:"메테오라 M1+M2 트레일 (그리스)", info:"3.8km · 약 2시간 · 난이도 하~중<br>카스트라키 마을에서 수도원 아래 바위 오솔길" }
+    ],
+    filters: [
+      { k:"all", label:"전체 20일" },
+      { k:"슬로베니아", label:"슬로베니아" },
+      { k:"크로아티아", label:"크로아티아" },
+      { k:"보스니아", label:"보스니아" },
+      { k:"세르비아", label:"세르비아" },
+      { k:"몬테네그로", label:"몬테네그로" },
+      { k:"알바니아", label:"알바니아" },
+      { k:"북마케도니아", label:"북마케도니아" },
+      { k:"그리스", label:"그리스" }
+    ],
+    days: [
+      { d:"1일차", date:"5/4(화)", c:"슬로베니아", place:"인천 → 류블랴나", move:"항공 (LH713 · LH1462)",
+        lines:["09:30 인천공항 집결 및 수속", "12:20 인천 출발 → 프랑크푸르트 경유 → 21:50 류블랴나 도착", "22:30 호텔 이동 및 체크인 휴식"],
+        meals:"조: — / 중: 기내식 / 석: 기내식", note:"" },
+      { d:"2일차", date:"5/5(수)", c:"슬로베니아", place:"류블랴나 · 빈트가르 · 블레드", move:"전용차 65km",
+        lines:["08:00 류블랴나 시내 (프레셰렌 광장·드래곤 다리·트로모스토브례)", "11:30 트레킹 ① 빈트가르 협곡 (5.7km · 2시간 30분)", "15:30 블레드 성 절벽 조망 & 블레드 크림케이크 저녁"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"5월은 융설로 빈트가르 협곡 수량이 가장 풍부한 시기입니다." },
+      { d:"3일차", date:"5/6(목)", c:"슬로베니아", place:"보힌 호수 · 포스토이나", move:"전용차 167km",
+        lines:["09:30 트레킹 ② 모스트니차 협곡 (1.5시간 · 악마의 다리·폭포)", "12:30 사비차 폭포(78m) 관람 후 포스토이나 이동", "16:30 123m 절벽 위 프레드야마 성 외관 관람"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"체력·시간 여유 시 보예 초원 왕복(3~3.5시간)까지 확장 가능합니다." },
+      { d:"4일차", date:"5/7(금)", c:"크로아티아", place:"포스토이나 동굴 · 플리트비체", move:"전용차 220km · 국경 ①",
+        lines:["08:30 유네스코 포스토이나 동굴 (지하 열차 + 도보 1.5km)", "10:30 크로아티아 국경 통과 후 플리트비체 이동", "16:00 플리트비체 상부 호수 전망로 산책"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"슬로베니아→크로아티아는 솅겐 내부 이동으로 별도 검문이 없습니다." },
+      { d:"5일차", date:"5/8(토)", c:"크로아티아", place:"플리트비체 · 스플리트", move:"전용차 241km",
+        lines:["08:00 트레킹 ③ 플리트비체 호수 C코스 (8km · 4시간)", "14:00 달마티아 스플리트로 이동", "16:30 디오클레티아누스 궁전(유네스코) & 리바 해안 산책"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"" },
+      { d:"6일차", date:"5/9(일)", c:"크로아티아", place:"두브로브니크", move:"전용차 233km",
+        lines:["08:30 달마티아 해안도로 & 펠레샤츠 대교 경유 이동", "13:00 두브로브니크 성벽 도보 (1,940m · 1시간 30분) & 스트라둔 거리", "16:30 자유시간 (스르지 산 케이블카 선택)"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"" },
+      { d:"7일차", date:"5/10(월)", c:"보스니아", place:"모스타르 · 사라예보", move:"전용차 271km · 국경 ②",
+        lines:["07:30 보스니아 국경 통과 후 모스타르 이동", "10:00 스타리 모스트(1566년) & 쿠준즐루크 옛 시장, 체바피 중식", "14:30 사라예보 라틴 다리 · 영원의 불꽃 · 황금거리"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"" },
+      { d:"8일차", date:"5/11(화)", c:"보스니아", place:"사라예보", move:"시내 전용차 · 도보",
+        lines:["09:00 희망의 터널(전쟁터널) 박물관", "11:00 바슈차르시야 옛 시장 · 세빌리 분수 · 모스크", "14:00 사라예보 시청(비예치니차) & 오스만 구시가 산책"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"우천 시 실내 박물관 위주 코스로 유연하게 전환합니다." },
+      { d:"9일차", date:"5/12(수)", c:"세르비아", place:"비셰그라드 · 즐라티보르", move:"전용차 178km · 국경 ③",
+        lines:["08:00 세르비아 국경 통과 후 비셰그라드 이동", "10:00 메흐메드 파샤 소콜로비치 다리(유네스코) & 안드리치그라드", "14:00 해발 1,000m 소나무 고원 휴양지 즐라티보르 휴식"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"" },
+      { d:"10일차", date:"5/13(목)", c:"세르비아", place:"모크라 고라 · 드벤그라드", move:"전용차 78km · 기차 2.5h",
+        lines:["10:30 샤르간 8자 협궤 기차 왕복 탑승 (2시간 30분)", "13:00 에미르 쿠스투리차 감독의 목재 마을 드벤그라드 산책", "15:00 즐라티보르 복귀 및 자유시간"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"" },
+      { d:"11일차", date:"5/14(금)", c:"몬테네그로", place:"우바츠 협곡 · 자브략", move:"전용차 161km · 보트 · 국경 ④",
+        lines:["09:30 우바츠 협곡 보트 크루징 (270° 굽이 & 그리핀 독수리 서식지)", "13:00 몬테네그로 국경 통과 → 해발 1,450m 자브략 이동", "16:30 두르미토르 국립공원 입구 산책"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"세르비아→몬테네그로 이동일입니다. 우바츠 보트는 금요일 정상 운항합니다." },
+      { d:"12일차", date:"5/15(토)", c:"몬테네그로", place:"두르미토르 · 코토르", move:"전용차 187km",
+        lines:["08:30 트레킹 ④ 두르미토르 블랙레이크 순환 (3.5~4km · 1시간)", "10:30 타라 협곡 주르제비차 다리 조망", "16:30 코토르 유네스코 구시가 도착 및 저녁"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"" },
+      { d:"13일차", date:"5/16(일)", c:"몬테네그로", place:"코토르 · 부드바", move:"전용차 46km",
+        lines:["07:30 트레킹 ⑤ 코토르 산 조반니 성벽 (1,350계단 · 왕복 1.5~2시간)", "11:00 코토르 구시가 (성 트리폰 대성당 · 해양박물관)", "14:30 아드리아해 휴양지 부드바 산책 후 코토르 복귀"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"오전 7시 30분 등정이 가장 시원하며, 미끄럼 방지를 위해 트레킹화를 권장합니다." },
+      { d:"14일차", date:"5/17(월)", c:"알바니아", place:"슈코더르 · 베라트", move:"전용차 298km · 국경 ⑤",
+        lines:["07:30 알바니아 국경 통과 → 슈코더르 호수 전망", "12:30 티라나 외곽 경유 유네스코 도시 베라트 이동", "16:00 '천 개의 창' 망갈렘·고리차 지구 & 베라트 성 산책"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"" },
+      { d:"15일차", date:"5/18(화)", c:"알바니아", place:"지로카스트라", move:"전용차 179km",
+        lines:["08:30 베라트 성 내 오누프리 이콘 박물관 관람", "10:30 유네스코 돌의 도시 지로카스트라로 이동", "14:00 지로카스트라 성 · 옛 시장 · 19세기 탑 하우스"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"" },
+      { d:"16일차", date:"5/19(수)", c:"북마케도니아", place:"코르차 · 오흐리드", move:"전용차 297km · 국경 ⑥",
+        lines:["08:00 알바니아 남동부 문화도시 코르차 경유 · 국경 통과", "14:30 유네스코 복합유산 오흐리드 호수 도착", "15:30 카네오 성 요한 교회(13세기) & 호수 송어 저녁"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"" },
+      { d:"17일차", date:"5/20(목)", c:"북마케도니아", place:"오흐리드 · 성 나움 수도원", move:"전용차 60km",
+        lines:["09:00 성 소피아 교회 · 고대 원형극장 · 사무엘 성", "11:00 호수 남단 성 나움 수도원 & 샘 관람", "14:30 갈리치카 국립공원 하부 트레일 (기상·잔설 확인 후 진행)"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"" },
+      { d:"18일차", date:"5/21(금)", c:"그리스", place:"메테오라", move:"전용차 281km · 국경 ⑦",
+        lines:["08:00 북마케도니아→그리스(솅겐) 국경 통과 → 칼람바카 이동", "13:30 메테오라 사암 기둥 수도원 2개소 관람 (대메테오론·바를람 등)", "16:30 프사로페트라 전망대 수도원 군락 조망"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"" },
+      { d:"19일차", date:"5/22(토)", c:"그리스", place:"메테오라 · 델피 · 아테네", move:"전용차 419km",
+        lines:["07:30 트레킹 ⑥ 메테오라 M1+M2 트레일 (3.8km · 2시간)", "10:30 델피 이동 → 14:00 아폴론 신전 & 델피 박물관(청동 마부상)", "18:30 아테네 도착 · 플라카 지구 저녁식사"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"아크로폴리스 관람을 원하시면 21일 연장 일정(5/24 출국)으로 조정 가능합니다." },
+      { d:"20일차", date:"5/23(일)", c:"그리스", place:"아테네 → 인천", move:"항공 (A3 878 · LH712)",
+        lines:["07:00 호텔 조식 후 아테네 공항 이동", "12:10 아테네 출발 → 프랑크푸르트 경유", "5/24(월) 09:55 인천국제공항 도착 후 해산"],
+        meals:"조: 호텔 / 중: 기내식 / 석: 기내식", note:"" }
+    ],
+    inc: [
+      "왕복 국제선 항공권 및 유류할증료·제세공과금",
+      "전 일정 3~4성급 호텔 19박 (2인 1실) 및 조식",
+      "일정표상 현지식 중식·석식 및 전용 20~24인승 버스",
+      "일정 내 주요 입장료 (플리트비체·포스토이나·메테오라·델피 등)",
+      "샤르간 8자 기차 & 우바츠 협곡 보트 크루징",
+      "해외여행자보험 및 한국인 인솔자 동행"
+    ],
+    exc: [
+      "선택 체험 (블레드 플레트나 보트, 두브로브니크 케이블카 등)",
+      "기사·현지 가이드 팁 및 개인 경비·음료/주류",
+      "싱글룸 사용 시 추가 요금 (별도 문의)",
+      "5월 기온: 산악(자브략) 5~14℃ / 해안·내륙 20~25℃",
+      "국경 7회 통과 시 여권 유효기간 6개월 이상 필수"
+    ],
+    ctaLabel: "2027.05.04 단 1회 출발 · 19박 20일",
+    ctaVal: "발칸 8개국 · 12명 소그룹"
+  },
+
+  kyrgyz: {
+    heroImg: "img/kyrgyz_alay.jpg",
+    heroAlt: "키르기스스탄 알라이 계곡과 파미르-알라이 설산",
+    badge: "2027.07.01(목) 단 1회 출발 · 13박 14일",
+    title: "키르기스스탄 아라콜 · 레닌봉",
+    sub: "톈산의 청록 빙하호 아라콜 패스(3,900m)부터 파미르 레닌봉 베이스캠프(4,100m 전망대)까지.<br>단계별 고소적응과 유목민 유르트 체험을 한 여정에 담았습니다.",
+    specs: [
+      { l: "행사 인원", v: "12명 내외 소그룹" },
+      { l: "직항 · 국내선", v: "티웨이 직항 + 오쉬→비슈케크" },
+      { l: "특수 차량", v: "16인승+짐차 · 4WD · UAZ" },
+      { l: "최고 고도", v: "3,900m 패스 / 4,100m 전망" }
+    ],
+    routeSub: "총 1,800km 육로 · 고소적응 단계별 설계",
+    chainTitle: "주요 여정 순서",
+    chain: ["비슈케크","이식쿨(촐폰아타·카라콜)","아라콜 호수(3,532m)","알틴아라샨(2,500m)","콕투즈","제티오구즈·스카즈카","송쿨(3,016m)","오쉬·사리모골","레닌봉 BC(3,600m)"],
+    facts: [
+      ["출발 회차", "2027년 7월 1일(목) 단 1회 출발 (다른 출발일 없음)"],
+      ["여행 기간", "2027년 7월 1일(목) ~ 7월 14일(수) / 현지 12박 13일 + 기내 1박"],
+      ["항공편", "티웨이항공 인천(ICN) ↔ 비슈케크(BSZ) 직항 + 오쉬→비슈케크 국내선"],
+      ["트레킹", "아라콜·콕투즈·제티오구즈·스카즈카·레닌봉 BC 6코스 + 송쿨 승마"],
+      ["숙박 구성", "호텔·리조트 6박 · 게스트하우스 2박 · 산장 1박 · 유르트·캠프 3박"],
+      ["특징", "알틴아라샨 노천온천 · 송쿨 바비큐 & 코무즈 · 대표 직접 3D 동선 검증"]
+    ],
+    sched: {
+      title: "🗓️ 2027년 출발 일정",
+      sub: "연 1회 운영 · 7월 1일(목) 인천 출발 → 7월 14일(수) 인천 도착",
+      banner: "이 상품은 <strong>2027년 7월 1일(목) 단 1회</strong>만 출발합니다. 다른 출발일은 없습니다.",
+      months: [
+        { m: "2027년 7월", rounds: [
+          { dep: "7/1(목) 인천 18:50 출발", arr: "7/14(수) 인천 09:35 도착", tag: "단 1회 · 유일 회차", one: true, note: "13박 14일 (현지 12박 13일 + 기내 1박) · 티웨이 직항 TW437 / TW438 · 12명 내외 소그룹" }
+        ] }
+      ],
+      note: "출발일과 항공 스케줄은 항공사 사정에 따라 조정될 수 있습니다. 확정 전 항공편명과 시간을 다시 확인해 주세요."
+    },
+    mapImg: "img/kyrgyz_map.png",
+    mapCap: "지도를 누르면 크게 볼 수 있습니다 (v3 확정 동선지도)",
+    photoSub: "해발 1,607m 이식쿨부터 3,600m 레닌봉 베이스캠프까지",
+    photos: [
+      { img: "img/kyrgyz_issykkul.jpg", t: "이식쿨 호수", d: "해발 1,607m, 세계 2위 고산호수" },
+      { img: "img/kyrgyz_sevenbulls.jpg", t: "제티오구즈", d: "붉은 사암 절벽 '일곱 마리 황소'" },
+      { img: "img/kyrgyz_songkul.jpg", t: "송쿨 호수 (3,016m)", d: "초원 유르트 숙박과 승마 · 은하수" },
+      { img: "img/kyrgyz_yurt.jpg", t: "전통 유르트 캠프", d: "유목민의 여름 목초지 체험" },
+      { img: "img/kyrgyz_alay.jpg", t: "알라이 계곡", d: "해발 3,000m 고원과 파미르-알라이 설산" },
+      { img: "img/kyrgyz_lenin.jpg", t: "레닌봉 (7,134m)", d: "베이스캠프(3,600m) ~ 4,100m 전망대" }
+    ],
+    trekTitle: "🥾 고산 트레킹 6코스 (+ 송쿨 승마)",
+    trekSub: "고도를 단계별로 올리고 알틴아라샨 온천·송쿨 휴식으로 체력을 회복하도록 설계했습니다",
+    treks: [
+      { n:"코스 ①", d:"4일차 · 7/4(일)", name:"아라콜 호수 진입 (3,532m)", info:"8km · 5~6시간 · 상승 1,030m (상)<br>카라콜 계곡 도로 끝(2,500m) → 시로타 → 호숫가 캠프" },
+      { n:"코스 ②", d:"5일차 · 7/5(월)", name:"아라콜 패스 종주 (3,900m)", info:"약 12km · 7~8시간 · 하강 1,400m (상)<br>패스(3,900m) 넘어 겔디크 → 알틴아라샨 온천 하산" },
+      { n:"코스 ③", d:"6일차 · 7/6(화)", name:"콕투즈 초원", info:"6km · 2시간 · 상승 150m (중)<br>해발 2,400m 푸른 초원 능선에서 이식쿨 호수 조망" },
+      { n:"코스 ④·⑤", d:"7일차 · 7/7(수)", name:"제티오구즈 · 스카즈카 협곡", info:"4km + 3km · 2시간 30분 (하)<br>붉은 황소 바위와 이식쿨 남안 요정 협곡" },
+      { n:"승마", d:"8일차 · 7/8(목)", name:"송쿨 호수 승마 (3,016m)", info:"약 3시간 · 초보자 가능 (1:2 안내)<br>호수 북안 초원 승마 & 저녁 양고기 바비큐" },
+      { n:"코스 ⑥", d:"11일차 · 7/11(일)", name:"레닌봉 BC 전망 언덕 (4,100m)", info:"12km · 6~7시간 · 상승 500m (상)<br>베이스캠프(3,600m)에서 4,100m 빙하 전망대 왕복" }
+    ],
+    filters: [
+      { k:"all", label:"전체 14일" },
+      { k:"이식쿨·아라콜", label:"이식쿨·아라콜 (1~6일)" },
+      { k:"송쿨·오쉬", label:"송쿨·오쉬 (7~9일)" },
+      { k:"파미르·레닌봉", label:"파미르·레닌봉 (10~12일)" },
+      { k:"비슈케크·귀국", label:"비슈케크·귀국 (13~14일)" }
+    ],
+    days: [
+      { d:"1일차", date:"7/1(목)", c:"이식쿨·아라콜", place:"인천 → 비슈케크", move:"항공 TW437 · 7시간 25분",
+        lines:["16:30 인천공항 집결 및 탑승 수속", "18:50 인천 출발 → 23:15 비슈케크(BSZ) 도착", "00:00 호텔 이동 및 체크인 휴식"],
+        meals:"조: — / 중: 기내식 / 석: 기내식", note:"" },
+      { d:"2일차", date:"7/2(금)", c:"이식쿨·아라콜", place:"비슈케크 → 촐폰아타 (이식쿨)", move:"전용차 265km · 4시간",
+        lines:["08:00 톈산 북쪽 기슭 & 케민 계곡 경유 이식쿨 이동", "14:00 촐폰아타 호수변 산책 및 자유시간", "17:00 기원전 2천년 야생염소·사슴 암각화 박물관 & 송어구이 석식"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 현지식", note:"" },
+      { d:"3일차", date:"7/3(토)", c:"이식쿨·아라콜", place:"촐폰아타 → 카라콜", move:"전용차 200km · 3시간",
+        lines:["13:00 카라콜 시내 (성삼위 대성당 · 덩간 사원 · 프르제발스키 박물관)", "15:00 카라콜 리조트(또는 시내 동급 호텔) 체크인", "16:00 아라콜 1박용 소형 배낭과 큰 짐 분리 채비"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 리조트", note:"다음 날 06:30 출발하므로 금주·수분 섭취 및 조기 취침을 권장합니다." },
+      { d:"4일차", date:"7/4(일)", c:"이식쿨·아라콜", place:"카라콜 계곡 → 아라콜 호수 (3,532m)", move:"차량 30분 + 트레킹 8km",
+        lines:["07:30 카라콜 계곡 도로 끝(2,500m) 도착 · 트레킹 ① 시작", "11:30 시로타 캠프(3,000m) 경유 후 급경사 오르막", "13:30 아라콜 호수(3,532m) 유르트 캠프 도착 · 호수 산책"],
+        meals:"조: 리조트 / 중: 도시락 / 석: 캠프식", note:"가장 힘든 날입니다(당일 상승 1,030m). 큰 짐은 차량이 알틴아라샨으로 미리 이동합니다." },
+      { d:"5일차", date:"7/5(월)", c:"이식쿨·아라콜", place:"아라콜 패스(3,900m) → 알틴아라샨", move:"트레킹 약 12km · 7~8시간",
+        lines:["06:30 호수 캠프 출발 → 08:30 아라콜 패스(3,900m) 최고점 조망", "11:00 겔디크 캠프(3,450m) 경유 · 도시락 중식", "14:10 알틴아라샨(2,500m) 온천산장 도착 · 황금 노천온천 휴식"],
+        meals:"조: 캠프식 / 중: 도시락 / 석: 산장식", note:"기상 악화 시 호수에서 회귀 후 4WD로 악수 계곡 우회 가능합니다." },
+      { d:"6일차", date:"7/6(화)", c:"이식쿨·아라콜", place:"알틴아라샨 → 콕투즈 → 카라콜", move:"UAZ 45분 + 트레킹 6km",
+        lines:["08:00 UAZ 2대로 악수 계곡 비포장 하산", "09:05 트레킹 ③ 콕투즈 초원 (6km · 2시간 · 이식쿨 조망)", "11:30 카라콜 시내 호텔 체크인 후 오후 샤워·휴식"],
+        meals:"조: 산장식 / 중: 현지식 / 석: 호텔식", note:"" },
+      { d:"7일차", date:"7/7(수)", c:"송쿨·오쉬", place:"제티오구즈 · 스카즈카 → 코치코르", move:"전용차 270km · 트레킹 7km",
+        lines:["08:50 트레킹 ④ 제티오구즈 붉은 절벽 (4km · 1.5시간)", "12:10 트레킹 ⑤ 스카즈카 요정 협곡 (3km · 1시간)", "16:10 코치코르 도착 · 전통 펠트 공예 체험 & 게스트하우스"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 숙소식", note:"" },
+      { d:"8일차", date:"7/8(목)", c:"송쿨·오쉬", place:"송쿨 호수 (3,016m)", move:"전용차 100km · 승마 3시간",
+        lines:["08:00 칼막아슈 패스(3,465m) 넘어 송쿨 유르트 캠프 도착", "14:00 호수 북안 유목민 승마 체험 (약 3시간 · 초보자 가능)", "17:00 암양 바비큐 & 조지아 와인 · 전통 코무즈 연주 · 은하수 관측"],
+        meals:"조: 숙소식 / 중: 캠프식 / 석: 바비큐", note:"밤 기온이 3~5℃까지 내려가므로 경량 다운과 플리스를 준비하세요." },
+      { d:"9일차", date:"7/9(금)", c:"송쿨·오쉬", place:"송쿨 → 카자르만 → 오쉬", move:"전용차 360km · 8~9시간",
+        lines:["06:40 송쿨 출발 → 몰도아슈 패스(3,201m) 통과", "10:00 콕아트 터널(3.9km) 신설도로 경유 잘랄아바드 이동", "15:00 실크로드 도시 오쉬 도착 · 자이마 바자르 야시장"],
+        meals:"조: 캠프식 / 중: 도시락 / 석: 현지식", note:"콕아트 터널 신설도로 개통으로 이동 시간이 기존 대비 2시간 이상 단축되었습니다." },
+      { d:"10일차", date:"7/10(토)", c:"파미르·레닌봉", place:"오쉬 → 사리모골 (3,200m)", move:"전용차 185km · 4시간",
+        lines:["08:00 굴차 경유 → 11:00 탈디크 패스(3,615m) 파미르 조망", "12:30 사리모골(3,200m) 도착 및 게스트하우스 중식", "14:30 알라이 계곡 고산 적응 가벼운 산책 (약 2시간)"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 숙소식", note:"3,200m 첫 숙박입니다. 수분 2L 이상 섭취, 금주 및 조기 취침 권장." },
+      { d:"11일차", date:"7/11(일)", c:"파미르·레닌봉", place:"레닌봉 베이스캠프 (3,600m ~ 4,100m)", move:"4WD 1.5시간 + 트레킹 12km",
+        lines:["07:00 4WD로 아치크타시 레닌봉 베이스캠프(3,600m) 이동", "09:00 트레킹 ⑥ 4,100m 전망 언덕 왕복 (12km · 6~7시간)", "15:30 유르트 캠프 복귀 · 온수 휴식 및 석식"],
+        meals:"조: 숙소식 / 중: 도시락 / 석: 캠프식", note:"4,000m 이상에서는 컨디션에 따라 무리하지 않고 캠프에서 휴식할 수 있습니다." },
+      { d:"12일차", date:"7/12(월)", c:"파미르·레닌봉", place:"레닌봉 BC → 오쉬 (술라이만투)", move:"4WD + 전용차 225km · 5시간",
+        lines:["08:00 사리모골·탈디크 패스를 넘어 오쉬로 복귀", "15:00 오쉬 호텔 체크인 후 휴식", "16:30 유네스코 술라이만투 성산 전망대 산책 (완만한 계단)"],
+        meals:"조: 캠프식 / 중: 현지식 / 석: 현지식", note:"" },
+      { d:"13일차", date:"7/13(화)", c:"비슈케크·귀국", place:"오쉬 → 비슈케크 (국내선) · 시내관광", move:"국내선 1시간 + 시내 30km",
+        lines:["08:40 오쉬 출발 국내선 → 09:45 비슈케크 도착", "10:30 알라투 광장 · 오크 공원 · 국립역사박물관 · 오쉬 바자르", "18:00 한식당 석식 후 22:00 마나스 국제공항 이동"],
+        meals:"조: 호텔 / 중: 현지식 / 석: 한식", note:"" },
+      { d:"14일차", date:"7/14(수)", c:"비슈케크·귀국", place:"비슈케크 → 인천", move:"항공 TW438 · 6시간 05분",
+        lines:["00:30 비슈케크(BSZ) 출발 — TW438", "09:35 인천국제공항 도착 후 일정 종료"],
+        meals:"조: 기내식 / 중: — / 석: —", note:"" }
+    ],
+    inc: [
+      "인천↔비슈케크 직항 왕복 항공권 및 오쉬→비슈케크 국내선",
+      "전 일정 숙박 12박 (호텔·리조트 6박, 게스트하우스 2박, 산장 1박, 유르트·캠프 3박)",
+      "전용 16인승+짐차, 알틴아라샨 UAZ, 사리모골↔레닌봉 BC 4WD",
+      "일정표상 전식 (캠프식·바비큐·한식 포함) 및 입장료·송쿨 승마",
+      "해외여행자보험 및 한국인 인솔자 + 현지 가이드·포터 지원"
+    ],
+    exc: [
+      "가이드·기사 팁 및 개인 경비·음료/주류",
+      "개인 트레킹 장비 (등산스틱·방수재킷·침낭 라이너 등)",
+      "고산 기온: 비슈케크/오쉬 낮 34~36℃ vs 아라콜·송쿨·BC 밤 0~5℃",
+      "유르트·산장 숙박 시 공용 화장실·샤워 및 충전 제한 유의"
+    ],
+    ctaLabel: "2027.07.01 단 1회 출발 · 13박 14일",
+    ctaVal: "키르기스스탄 · 12명 소그룹"
+  },
+
+  /* ===== 돌로미티 (마이리얼트립 상품번호 4192075 그대로 추출) ===== */
+  dolo2: {
+    heroImg: "img/dolo_hero_2.jpg",
+    heroAlt: "알페 디 시우시의 초원과 오돌레 봉군",
+    badge: "2027년 6~8월 · 2박 3일 15회차",
+    title: "돌로미티 2박 3일",
+    overviewTitle: "🗺️ 여정 개요",
+    sub: "단기 현지 조인 투어 중 가장 넓은 돌로미티 동선! 코르티나담페초에서 만나 트레치메, 세체다, 알페 디 시우시까지 누비는 3일.<br>전용 차량·한국어 가이드와 함께 <strong>수퍼 썸머 카드(SuperSummer) + 발 가르데나 카드(Val Gardena) 2종 무제한 리프트 패스</strong>를 1인당 각 1장씩 제공합니다.",
+    specs: [
+      { l: "여행 기간", v: "2박 3일 · 코르티나담페초" },
+      { l: "출발 인원", v: "최소 4명 ~ 최대 7명" },
+      { l: "이동 수단", v: "5인승 SUV / 9인승 밴" },
+      { l: "숙박 · 식사", v: "3~4성급 2인1실 · 조식 포함" }
+    ],
+    routeSub: "3일 · 코르티나담페초 중심으로 도는 동선 (베네치아에서 버스 2~3시간)",
+    chainTitle: "방문 순서",
+    chain: ["코르티나담페초", "미주리나 호수", "크리스탈로", "트레치메", "포르도이", "세체다", "알페 디 시우시", "팔자레고", "친퀘토리", "토파네"],
+    facts: [
+      ["출발 회차", "2박 3일 · 2027년 6월 8일(화) ~ 8월 2일(월) 출발 15회차 (아래 출발일정 참조)"],
+      ["여행 기간", "2박 3일 · 코르티나담페초 중심 (회차별 3일)"],
+      ["만나는 곳", "코르티나담페초 버스터미널 · 11:00 (1일차)"],
+      ["끝나는 곳", "코르티나담페초 버스터미널 · 13:00 (3일차)"],
+      ["상품 성격", "케이블카·리프트로 오르고 능선과 초원을 걷는 하이킹"],
+      ["숙박 기준", "지역별 3~4성급 호텔 2인 1실(트윈) · 매일 조식 (호텔 조식 기본 · 새벽 출발 시 현지 카페 에스프레소·크루아상 등 간편 조식 대체)"],
+      ["핵심 경쟁력", "돌로미티 전 지역 무제한 리프트 패스 2종(수퍼 썸머 카드 + 가르데나 카드) 전원 각 1장씩 제공 · 동부~서부 최다 코스"],
+      ["짐 부담 Zero", "30~40대 유럽 일주 자유여행객 맞춤 무상 제공 — 전기 라면포트·트레킹 폴 대여 + 산상 식사용 매트 + 일회용 접시·포크·식기 무료 제공"]
+    ],
+    sched: {
+      title: "🗓️ 2027년 출발 회차 — 2박 3일 15회차",
+      sub: "마이리얼트립 예약 캘린더에서 확인한 실제 예약 가능 회차 (6월 8일 ~ 8월 2일 출발)",
+      banner: "6월 8일(화) 첫 회차부터 8월 2일(월) 마지막 회차까지 <strong>2박 3일은 모두 15회차</strong>가 열려 있습니다. 회차마다 4~7명 소수정예로 진행합니다.",
+      months: [
+        { m: "2027년 6월", rounds: [
+          { dep: "6/8(화)", arr: "6/10(목)", note: "6월 20일 이전 출발 — 케이블카 개장 일정에 따라 코스가 조정될 수 있습니다." },
+          { dep: "6/10(목)", arr: "6/12(토)", note: "6월 20일 이전 출발 — 케이블카 개장 일정에 따라 코스가 조정될 수 있습니다." },
+          { dep: "6/12(토)", arr: "6/14(월)", note: "6월 20일 이전 출발 — 케이블카 개장 일정에 따라 코스가 조정될 수 있습니다." },
+          { dep: "6/15(화)", arr: "6/17(목)", note: "6월 20일 이전 출발 — 케이블카 개장 일정에 따라 코스가 조정될 수 있습니다." },
+          { dep: "6/22(화)", arr: "6/24(목)" },
+          { dep: "6/25(금)", arr: "6/27(일)" },
+          { dep: "6/27(일)", arr: "6/29(화)" },
+          { dep: "6/29(화)", arr: "7/1(목)" }
+        ] },
+        { m: "2027년 7월", rounds: [
+          { dep: "7/2(금)", arr: "7/4(일)" },
+          { dep: "7/4(일)", arr: "7/6(화)" },
+          { dep: "7/6(화)", arr: "7/8(목)" },
+          { dep: "7/13(화)", arr: "7/15(목)" },
+          { dep: "7/20(화)", arr: "7/22(목)" },
+          { dep: "7/27(화)", arr: "7/29(목)" }
+        ] },
+        { m: "2027년 8월", rounds: [
+          { dep: "8/2(월)", arr: "8/4(수)" }
+        ] }
+      ],
+      note: "캘린더에 표시된 날짜는 예약 접수 가능한 회차이며, 예약만으로 출발이 확정되지는 않습니다. 회차별 최소 4명이 모여야 하고 출발 60일 전에 진행 여부를 확정합니다. 2027년은 8월 2일 출발 회차까지 운영하며 이후 기간은 추후 공지 예정입니다."
+    },
+    mapImg: "img/dolo_alpedisiuisi.jpg",
+    mapCap: "알페 디 시우시의 초록 초원과 돌로미테 봉우리 (사진을 누르면 크게 볼 수 있습니다)",
+    photoSub: "미주리나 호수부터 토파네 전망대까지, 2박 3일 코스의 실제 풍경",
+    photos: [
+      { img: "img/dolo_cortina.jpg", t: "코르티나담페초", d: "돌로미테의 중심 마을" },
+      { img: "img/dolo_misurina.jpg", t: "미주리나 호수", d: "소라피스 봉우리가 비치는 인생사진 명소" },
+      { img: "img/dolo_cristallo.jpg", t: "크리스탈로", d: "케이블카로 오르는 3,000m 전망" },
+      { img: "img/dolo_trecime.jpg", t: "트레치메 3형제봉", d: "라바레도 2,999m · 도보 3~4시간" },
+      { img: "img/dolo_pordoi.jpg", t: "삿소 포르도이", d: "2,950m 전망대 · 보에봉 파노라마" },
+      { img: "img/dolo_seceda.jpg", t: "세체다", d: "케이블카 두 번 · 능선과 초원 트레킹" },
+      { img: "img/dolo_alpedisiuisi.jpg", t: "알페 디 시우시", d: "유럽 최대 고산 초원지대" },
+      { img: "img/dolo_lagazuoi.jpg", t: "라가주오이", d: "2,778m · 1차 세계대전 전쟁 흔적" },
+      { img: "img/dolo_cinquetorri.jpg", t: "친퀘토리", d: "다섯 개의 바위 봉우리" }
+    ],
+    cards: [
+      { img: "img/dolo_card1.jpg", cap: "이 상품의 하이라이트 — 숙박·조식·무제한 리프트패스·용품 무료 대여" },
+      { img: "img/dolo_card2.jpg", cap: "소수정예 4~7명 · 전용 차량과 한국어 가이드" },
+      { img: "img/dolo_card3.jpg", cap: "2027년 6~8월 출발 일정표" },
+      { img: "img/dolo_card4.jpg", cap: "코르티나담페초 월평균 기온 — 최고 19~21℃ · 최저 7~9℃" }
+    ],
+    trekTitle: "🥾 일차별 코스 요약",
+    trekSub: "케이블카와 리프트로 고도는 올리고 걷는 거리는 줄인 3일 코스입니다",
+    treks: [
+      { n: "1일차", d: "약 6시간", name: "미주리나 호수 → 트레치메", info: "코르티나담페초 11:00 미팅 · 미주리나 호수 · 아론죠 산장(2,333m) 셔틀 · 크리스탈로 케이블카 · 트레치메 3형제봉(2,999m)" },
+      { n: "2일차", d: "약 8시간", name: "포르도이 → 세체다 → 알페 디 시우시", info: "삿소 포르도이(2,950m) · 삿소롱고 흰 바구니 케이블카(2,685m) · 세체다 능선 · 알페 디 시우시 초원" },
+      { n: "3일차", d: "약 6시간", name: "팔자레고 → 친퀘토리 → 토파네", info: "라가주오이봉(2,778m) · 친퀘토리(2,255m) · 토파네 전망대(3,244m, 선택) · 12:45 버스터미널" }
+    ],
+    days: [
+      { d: "1일차", date: "약 6시간", place: "코르티나담페초 – 미주리나 호수 – 크리스탈로 – 트레치메 – 코르티나담페초",
+        lines: [
+          "코르티나담페초 버스터미널에서 11:00~11:30 가이드 미팅(예정). 전용 차량으로 짐을 옮겨 싣고 출발합니다.",
+          "아름다운 미주리나 호수를 방문하여 인생사진을 찍습니다.",
+          "아론죠 산장 도착(해발 2,333m) — 트레미체산군으로 들어가는 왕복 셔틀버스로 이동합니다.",
+          "크리스탈로 암봉 케이블카를 타고 이동합니다.",
+          "트레미체 라바레도(2,999m · 3형제봉) — 백운암 봉우리와 골짜기, 고산 식물과 희귀 꽃을 보며 트레일을 걷습니다.",
+          "일정 후 코르티나담페초 중심가에서 시내투어와 석식을 자유롭게 마친 뒤 숙소로 이동합니다. (산비 또 까드레 / 15분 예정)"
+        ],
+        note: "6월 20일 이전 출발 일정은 케이블카 개장 일정에 따라 현지에서 코스가 조정될 수 있습니다." },
+      { d: "2일차", date: "약 8시간", place: "코르티나담페초 – 포르도이 패스(2,240m) – 세체다 – 알페 디 시우시 – 알타바이다",
+        lines: [
+          "07:00 호텔에서 출발합니다.",
+          "포르도이 고개에서 케이블카로 삿소 포르도이(2,950m)에 올라 보에봉 등 돌로미테 중부 산군의 파노라마를 감상합니다.",
+          "파소 셀라에서 삿소롱고의 흰 바구니 케이블카에 탑승 — 해발 약 2,685m에서 삿소롱고 암봉과 절경을 봅니다.",
+          "산타 크리스티나를 경유해 오르티세이로 이동, 케이블카를 두 번 갈아타고 세체다봉의 능선과 초원을 감상합니다.",
+          "유럽 최대 고산 초원지대인 알페 디 시우시로 이동해 초록빛 초원을 봅니다.",
+          "숙소로 이동합니다. (현지 사정에 따라 콜포스코 또는 아랍바 예정)"
+        ],
+        note: "6월 19일 이전 출발 일정은 케이블카 개장일이 지켜지지 않을 수 있어 현지에서 코스가 조정될 수 있습니다." },
+      { d: "3일차", date: "약 6시간", place: "알타바이다 – 팔자레고 고개 – 라가주오이 – 친퀘토리 – 토파네 – 코르티나담페초",
+        lines: [
+          "07:00~07:30 호텔에서 출발해 팔자레고 고개(2,105m)에 도착합니다.",
+          "케이블카로 라가주오이봉(2,778m)에 올라 베네토주의 산악 풍경과 제1차 세계대전 당시의 전쟁 흔적을 살펴봅니다.",
+          "친퀘토리(2,255m)에서 리프트로 다섯 개의 바위 봉우리와 토파네 암봉군이 어우러진 파노라마를 감상하고, 스코이아톨리 산장에서 차 한잔의 여유를 즐긴 뒤 리프트로 하산합니다.",
+          "날씨와 소요 시간에 따라 케이블카로 토파네 디 메초(3,244m) 전망대에 올라 360도 파노라마를 감상합니다.",
+          "토파네 방문 여부와 관광 순서는 현지 상황에 따라 조정됩니다.",
+          "오후 12:45 버스터미널에 도착합니다. (예정)"
+        ],
+        note: "본 일정은 현지 사정 및 기상 상황에 따라 변경되거나 일부 취소될 수 있습니다." }
+    ],
+    inc: [
+      "전용 차량 및 차량 관련 비용 일체 (가이드 인건비·주차비·통행료 포함)",
+      "호텔 숙박 2박 (2인 1실 · 현지 추가 숙박 비용 없음 / 1인 1실 이용 제외)",
+      "매일 조식 제공 (호텔 조식 기본 · 새벽 출발 등 일정상 어려울 경우 현지 카페 에스프레소·크루아상 등 간편 조식 대체)",
+      "돌로미티 전 지역 무제한 리프트 패스 2종 (수퍼 썸머 카드 SuperSummer + 발 가르데나 카드 Val Gardena, 1인당 각 1장씩 전원 제공 — 원하는 리프트·케이블카 무제한 탑승)",
+      "여행 편의용품 무료 대여·제공 (호텔용 전기 라면포트 · 트레킹 폴 대여 · 산 위 식사용 매트 · 일회용 접시/포크/식기 · 삼각대 등 — 유럽 일주 캐리어 공간 걱정 없이 가볍게 합류)",
+      "한국어 전문 가이드 동행"
+    ],
+    exc: [
+      "현장 필수 지불 — 투어 잔금 1인 €900 (현지 숙박비·무제한 리프트 패스 등 포함 · 현지에서 유로 현금 또는 당일 환율 기준 알프스투어 계좌이체 가능)",
+      "조식 외 전 일정 식사",
+      "케이블카 탑승 비용 및 가이드 케이블카 비용 (가이드 동행 시 여행자들이 나누어 부담 · 탑승은 선택)",
+      "여행자 보험 (출국 전 개별 가입)",
+      "투어 시작 전·종료 후 코르티나담페초까지 오가는 교통수단",
+      "기타 개인 경비"
+    ],
+    meeting: {
+      sub: "1일차 코르티나담페초 버스터미널에서 가이드를 만납니다",
+      time: "11:00",
+      timeNote: "1일차 11:00~11:30 가이드 미팅 (예정)",
+      place: "코르티나담페초 버스터미널",
+      placeNote: "베네치아 메스트레에서 오전 8시경 버스를 타면 오전 10:30~11:00에 도착합니다. 2026년부터 터미널 확장공사가 진행되어 위치가 바뀔 수 있으니 출발 전에 확인해 주세요."
+    },
+    price: [
+      { k: "2박 3일 · 계약금 (1인)", v: "770,000원 (알프스투어 기업은행 계좌 입금)" },
+      { k: "현지 필수 잔금 (1인)", v: "€900 (현지 숙박·리프트 패스 등 포함 · 현지 결제)" },
+      { k: "마이리얼트립 페이지 표시 가격", v: "1인 2,150,000원~" }
+    ],
+    priceNote: "계약금 1인 770,000원은 (주)알프스투어 기업은행 계좌로 입금(또는 마이리얼트립 예약 결제)합니다. 현지 잔금 €900(숙박·리프트 패스 등)은 현지에서 가이드에게 유로 현금으로 내시거나, 현금이 없으시면 현지 미팅 시 당일 환율로 환산해 알프스투어 계좌로 원화 이체하셔도 됩니다.",
+    must: [
+      { t: "최소 출발 인원", items: ["회차별 최소 4명, 4명 미만이면 투어가 취소될 수 있습니다.", "출발 60일 전까지 모객 인원을 확인해 진행 여부를 확정하고, 미달 시 결제 금액은 전액 환불됩니다.", "예약 접수만으로 출발이 확정되는 것은 아닙니다."] },
+      { t: "준비물", items: ["바람막이 자켓 필수", "우천 대비 우산 또는 우비", "편한 운동화 또는 등산화", "개인 세면도구와 일정에 필요한 의류", "개인경비, 보온병 또는 물통"] },
+      { t: "차량 · 수하물", items: ["회차별 최대 7명, 인원에 따라 5인승 SUV 또는 9인승 밴을 이용합니다.", "짐은 캐리어 1개 + 소형 배낭 1개로 제한합니다.", "유아용 카시트는 제공되지 않습니다."] },
+      { t: "숙박 · 싱글룸", items: ["객실은 예약 순서에 따라 남녀 구분 2인 1실로 배정됩니다.", "성비 불균형으로 1인 1실을 쓰게 되면 마지막 예약자에게 추가 비용이 발생합니다 — 2박 3일 300,000원 / 3박 4일 400,000원", "숙박은 지역별 3~4성급 호텔 2인 1실(싱글 베드 2개) 기준입니다."] },
+      { t: "예약 · 취소 규정", items: ["야외 하이킹 상품으로 신체가 허약한 분과 12세 미만 어린이는 예약이 제한됩니다.", "날씨와 현지 사정으로 일정이 변경될 수 있습니다.", "국외여행 표준약관 제6조(특약)에 따라 일반 소비자분쟁해결기준과 다른 취소수수료가 적용되며, 예약 확정 후에는 취소·환불이 되지 않습니다."] }
+    ],
+    faq: [
+      { q: "2027년 6~8월 이외에는 상품이 없나요?", a: "돌로미테 지역의 도로 상황과 케이블카·리프트 운행 시기, 숙소 가용 현황을 반영해 2027년 6월 8일(화)~8월 2일(월) 사이로 운영합니다. 등록된 출발일 외에는 진행이 어렵습니다." },
+      { q: "숙소의 형태와 객실 타입은 어떻게 되나요?", a: "여행 지역별 3~4성급 호텔 기준이며 기본은 2인 1실, 싱글 침대 2개가 있는 트윈룸입니다. 호텔과 객실은 현지 사정에 따라 달라질 수 있습니다." },
+      { q: "맞춤여행도 가능한가요?", a: "5인 이상 소그룹이면 별도로 문의해 주시면 맞춤여행 가능 여부와 일정을 상담해 드립니다. 현지 숙소·차량·관광지 운영 상황에 따라 진행 가능 여부가 달라질 수 있습니다." },
+      { q: "고산증이 생길 수 있나요?", a: "고산증은 해발 2,500m 이상에서 생길 수 있습니다. 이 투어는 케이블카로 올라가 잠시 머문 뒤 낮은 곳으로 내려오는 일정이라 고지대에 숙박하는 경우보다 위험이 낮습니다. 두통이나 메스꺼움이 느껴지면 가이드에게 바로 알려 주세요." },
+      { q: "어떤 옷을 챙기면 좋을까요?", a: "여름에도 높은 곳은 바람이 차갑습니다. 바람막이와 가벼운 보온용 겉옷을 챙겨 주세요." },
+      { q: "트레킹은 얼마나 걷나요?", a: "트레치메에서 약 3~4시간 걷고, 다른 구간은 코스에 따라 리프트와 케이블카를 이용합니다. 걷는 시간은 방문지마다 다릅니다." }
+    ],
+    review: {
+      label: "마이리얼트립 상품 후기 23개 · 평균 4.9점",
+      score: "4.9",
+      meta: "23개 후기 · 방문하기 편해요 / 친절해요 / 전문적이에요 / 사진과 동일해요",
+      quote: "3일간 투어로는 돌로미티의 극히 일부분만을 보았다고 하지만 저에겐 너무나도 좋은 값진 경험이었습니다. 남들은 모르고 지나칠 숨은 포토스팟도 데려가 주시고, 궂은 날씨에도 구불구불한 산길 안전운행으로 정말 고생 많으셨습니다.",
+      quoteBy: "마이리얼트립 후기 중 (2박 3일 참가)"
+    },
+    ctaLabel: "2027년 6~8월 · 2박 3일 15회차",
+    ctaVal: "돌로미티 2박 3일 · 4~7명",
+    askText: "돌로미티 2박 3일 홈페이지 시안을 봤어요. 수정할 부분을 알려드릴게요."
+  },
+
+  dolo3: {
+    heroImg: "img/dolo_hero_3.jpg",
+    heroAlt: "트레치메 세 봉우리와 초원을 걷는 트레커",
+    badge: "2027년 6~7월 · 3박 4일 5회차",
+    title: "돌로미티 3박 4일",
+    overviewTitle: "🗺️ 여정 개요",
+    sub: "2박 3일 코스에 마르모라다(3,343m)와 세체다·알타 바디아 하루를 더한 4일.<br>하루에 한 권역씩, 전용 차량과 한국어 가이드로 여유롭게 돕니다.",
+    specs: [
+      { l: "여행 기간", v: "3박 4일 · 코르티나담페초" },
+      { l: "출발 인원", v: "최소 4명 ~ 최대 7명" },
+      { l: "이동 수단", v: "5인승 SUV / 9인승 밴" },
+      { l: "숙박 · 식사", v: "3~4성급 2인1실 · 조식 포함" }
+    ],
+    routeSub: "4일 · 돌로미테 동서를 하루씩 나누어 도는 동선",
+    chainTitle: "방문 순서",
+    chain: ["코르티나담페초", "미주리나 호수", "크리스탈로", "트레치메", "마르모라다", "포르도이", "삿소롱고", "세체다", "알페 디 시우시", "알타 바디아", "팔자레고", "친퀘토리", "토파네"],
+    facts: [
+      ["출발 회차", "3박 4일 · 2027년 6월 18일(금) ~ 7월 30일(금) 출발 5회차 (전 회차 금요일 출발)"],
+      ["여행 기간", "3박 4일 · 회차별 4일 일정"],
+      ["만나는 곳", "코르티나담페초 버스터미널 · 11:00 (1일차)"],
+      ["끝나는 곳", "코르티나담페초 버스터미널 · 13:00 (4일차)"],
+      ["상품 성격", "케이블카·리프트 + 능선 트레킹, 하루 6~11시간 일정"],
+      ["숙박 기준", "지역별 3~4성급 호텔 3박 2인 1실(트윈) · 매일 조식 (호텔 조식 기본 · 새벽 출발 시 현지 카페 에스프레소·크루아상 등 간편 조식 대체)"],
+      ["핵심 경쟁력", "돌로미티 전 지역 무제한 리프트 패스 2종(수퍼 썸머 카드 + 가르데나 카드) 전원 각 1장씩 제공 · 최고봉 마르모라다 포함 최다 코스"],
+      ["짐 부담 Zero", "30~40대 유럽 일주 자유여행객 맞춤 무상 제공 — 전기 라면포트·트레킹 폴 대여 + 산상 식사용 매트 + 일회용 접시·포크·식기 무료 제공"]
+    ],
+    sched: {
+      title: "🗓️ 2027년 출발 회차 — 3박 4일 5회차",
+      sub: "마이리얼트립 예약 캘린더에서 확인한 실제 예약 가능 회차 (전 회차 금요일 출발)",
+      banner: "3박 4일은 <strong>금요일 출발 5회차</strong>만 열려 있습니다 — 6월 18일 · 7월 9일 · 7월 16일 · 7월 23일 · 7월 30일.",
+      months: [
+        { m: "2027년 6월", rounds: [
+          { dep: "6/18(금)", arr: "6/21(월)", note: "6월 20일 이전 출발 — 케이블카 개장 일정에 따라 코스가 조정될 수 있습니다." }
+        ] },
+        { m: "2027년 7월", rounds: [
+          { dep: "7/9(금)", arr: "7/12(월)" },
+          { dep: "7/16(금)", arr: "7/19(월)" },
+          { dep: "7/23(금)", arr: "7/26(월)" },
+          { dep: "7/30(금)", arr: "8/2(월)" }
+        ] }
+      ],
+      note: "캘린더에 표시된 날짜는 예약 접수 가능한 회차이며, 예약만으로 출발이 확정되지는 않습니다. 회차별 최소 4명이 모여야 하고 출발 60일 전에 진행 여부를 확정합니다. 2027년은 7월 30일 출발 회차까지 운영하며 이후 기간은 추후 공지 예정입니다."
+    },
+    mapImg: "img/dolo_marmolada.jpg",
+    mapCap: "돌로미테 최고봉 마르모라다(3,343m) 능선 (사진을 누르면 크게 볼 수 있습니다)",
+    photoSub: "3박 4일 코스의 핵심 풍경 — 미주리나 호수부터 마르모라다·토파네까지",
+    photos: [
+      { img: "img/dolo_misurina.jpg", t: "미주리나 호수", d: "소라피스 봉우리가 비치는 인생사진 명소" },
+      { img: "img/dolo_trecime.jpg", t: "트레치메 3형제봉", d: "라바레도 2,999m · 도보 3~4시간" },
+      { img: "img/dolo_marmolada.jpg", t: "마르모라다", d: "3,343m · 푼타 로카 전망대와 페다이아 호수" },
+      { img: "img/dolo_sassolungo.jpg", t: "삿소롱고", d: "흰 바구니 케이블카로 2,685m 토니 산장" },
+      { img: "img/dolo_seceda.jpg", t: "세체다", d: "케이블카 두 번 · 능선과 초원 트레킹" },
+      { img: "img/dolo_alpedisiuisi.jpg", t: "알페 디 시우시", d: "유럽 최대 고산 초원지대" },
+      { img: "img/dolo_altabadia.jpg", t: "알타 바디아", d: "콜포스코·코르바라 계곡과 케이블카" },
+      { img: "img/dolo_falzarego.jpg", t: "팔자레고 고개", d: "2,105m · 라가주오이·토파네로 가는 길목" },
+      { img: "img/dolo_lagazuoi.jpg", t: "라가주오이", d: "2,778m · 1차 세계대전 전쟁 흔적" },
+      { img: "img/dolo_cinquetorri.jpg", t: "친퀘토리", d: "다섯 개의 바위 봉우리" }
+    ],
+    cards: [
+      { img: "img/dolo_card1.jpg", cap: "이 상품의 하이라이트 — 숙박·조식·무제한 리프트패스·용품 무료 대여" },
+      { img: "img/dolo_card2.jpg", cap: "소수정예 4~7명 · 전용 차량과 한국어 가이드" },
+      { img: "img/dolo_card3.jpg", cap: "2027년 6~8월 출발 일정표" },
+      { img: "img/dolo_card4.jpg", cap: "코르티나담페초 월평균 기온 — 최고 19~21℃ · 최저 7~9℃" }
+    ],
+    trekTitle: "🥾 일차별 코스 요약",
+    trekSub: "하루에 한 권역씩 — 마르모라다와 알타 바디아가 더해진 4일 코스입니다",
+    treks: [
+      { n: "1일차", d: "약 6시간", name: "미주리나 호수 → 트레치메", info: "코르티나담페초 11:00 미팅 · 미주리나 호수 · 아론죠 산장(2,333m) 셔틀 · 크리스탈로 케이블카 · 트레치메 3형제봉(2,999m)" },
+      { n: "2일차", d: "약 10시간", name: "마르모라다 → 포르도이 → 삿소롱고", info: "푼타 로카(3,265m) 전망대 · 푼타 페니아(3,343m) · 페다이아 호수 · 삿소 포르도이 · 삿소롱고 흰 바구니 케이블카" },
+      { n: "3일차", d: "약 11시간", name: "세체다 → 알페 디 시우시 → 알타 바디아", info: "파소 가르데나(2,121m) · 세체다 케이블카 트레킹 · 알페 디 시우시 초원 · 알타 바디아 케이블카" },
+      { n: "4일차", d: "약 6시간", name: "팔자레고 → 친퀘토리 → 토파네", info: "라가주오이봉(2,778m) · 친퀘토리(2,255m) · 토파네 전망대(3,244m, 선택) · 12:45 버스터미널" }
+    ],
+    days: [
+      { d: "1일차", date: "약 6시간", place: "코르티나담페초 – 미주리나 호수 – 크리스탈로 – 트레치메 – 코르티나담페초",
+        lines: [
+          "코르티나담페초 버스터미널에서 11:00~11:30 가이드 미팅(예정). 전용 차량으로 짐을 옮겨 싣고 출발합니다.",
+          "아름다운 미주리나 호수를 지나 아론죠 산장(해발 2,333m)에 도착, 트레미체산군으로 들어가는 왕복 셔틀버스로 이동합니다.",
+          "크리스탈로 암봉 케이블카를 타고 이동합니다.",
+          "트레미체 라바레도(2,999m · 3형제봉) — 백운암 봉우리와 골짜기, 고산 식물과 희귀 꽃을 보며 트레일을 걷습니다.",
+          "일정 후 코르티나담페초 중심가에서 시내투어와 석식을 자유롭게 마친 뒤 숙소로 이동합니다. (산비 또 까드레 / 15분 예정)"
+        ],
+        note: "6월 20일 이전 출발 일정은 케이블카 개장 일정에 따라 현지에서 코스가 조정될 수 있습니다." },
+      { d: "2일차", date: "약 10시간", place: "코르티나담페초 – 마르모라다(3,343m) – 포르도이 패스(2,240m) – 삿소롱고 – 알타바이다",
+        lines: [
+          "07:00 호텔에서 출발합니다.",
+          "마르몰라다 산군에 도착해 케이블카를 두 번 갈아타고 푼타 로카(3,265m) 전망대에 오릅니다. 돌로미테 최고봉 푼타 페니아(3,343m)의 설산 풍경을 감상합니다.",
+          "하산 후 페다이아 호수에서 마르몰라다 산군의 절경을 봅니다.",
+          "포르도이 패스를 지나 케이블카로 삿소 포르도이에 올라 셀라 산군의 파노라마를 감상합니다.",
+          "파소 셀라에서 알프스투어만의 일정 — 삿소롱고 흰 바구니 케이블카로 해발 2,685m 토니 산장까지 이동합니다.",
+          "숙소로 이동합니다. (현지 사정에 따라 콜포스코 또는 아랍바 예정)"
+        ],
+        note: "이동과 케이블카 탑승이 많은 날입니다(약 10시간). 편한 복장과 겉옷을 준비해 주세요." },
+      { d: "3일차", date: "약 11시간", place: "세체다 – 알페 디 시우시 – 알타 바디아",
+        lines: [
+          "07:30 호텔에서 출발합니다.",
+          "파소 가르데나(2,121m) 고개를 경유합니다. 북쪽의 치르 봉우리와 푸에즈-오들레 국립공원, 남쪽의 셀라 암벽이 어우러진 장관을 감상합니다.",
+          "산타 크리스티나를 지나 오르티세이로 이동, 케이블카로 세체다에 올라 날카로운 봉우리와 드넓은 초원을 봅니다. 자유롭게 트레킹한 뒤 케이블카로 하산합니다.",
+          "유럽 최대 규모의 고산 초원지대인 알페 디 시우시를 방문해 초록빛 초원과 야생화를 감상합니다.",
+          "콜포스코와 코르바라가 있는 알타 바디아 계곡으로 이동, 케이블카로 돌로미테 북부 산군의 파노라마를 봅니다.",
+          "숙소로 이동합니다. (현지 사정에 따라 콜포스코 또는 아랍바 예정)"
+        ],
+        note: "하루 일정이 가장 긴 날입니다(약 11시간). 트레킹 구간은 개인 컨디션에 맞춰 조절할 수 있습니다." },
+      { d: "4일차", date: "약 6시간", place: "알타바이다 – 팔자레고 고개 – 라가주오이 – 친퀘토리 – 토파네 – 코르티나담페초",
+        lines: [
+          "07:00~07:30 호텔에서 출발해 팔자레고 고개(2,105m)에 도착합니다.",
+          "케이블카로 라가주오이봉(2,778m)에 올라 베네토주의 산악 풍경과 제1차 세계대전 당시의 전쟁 흔적을 살펴봅니다.",
+          "친퀘토리(2,255m)에서 리프트로 다섯 개의 바위 봉우리와 토파네 암봉군이 어우러진 파노라마를 감상하고, 스코이아톨리 산장에서 차 한잔의 여유를 즐긴 뒤 하산합니다.",
+          "날씨와 소요 시간에 따라 케이블카로 토파네 디 메초(3,244m) 전망대를 방문해 360도 파노라마를 감상합니다.",
+          "토파네 방문 여부와 관광 순서는 현지 상황에 따라 조정됩니다.",
+          "오후 12:45 버스터미널에 도착합니다. (예정)"
+        ],
+        note: "본 일정은 현지 사정 및 기상 상황에 따라 변경되거나 일부 취소될 수 있습니다." }
+    ],
+    inc: [
+      "전용 차량 및 차량 관련 비용 일체 (가이드 인건비·주차비·통행료 포함)",
+      "호텔 숙박 3박 (2인 1실 · 현지 추가 숙박 비용 없음 / 1인 1실 이용 제외)",
+      "매일 조식 제공 (호텔 조식 기본 · 새벽 출발 등 일정상 어려울 경우 현지 카페 에스프레소·크루아상 등 간편 조식 대체)",
+      "돌로미티 전 지역 무제한 리프트 패스 2종 (수퍼 썸머 카드 SuperSummer + 발 가르데나 카드 Val Gardena, 1인당 각 1장씩 전원 제공 — 원하는 리프트·케이블카 무제한 탑승)",
+      "여행 편의용품 무료 대여·제공 (호텔용 전기 라면포트 · 트레킹 폴 대여 · 산 위 식사용 매트 · 일회용 접시/포크/식기 · 삼각대 등 — 유럽 일주 캐리어 공간 걱정 없이 가볍게 합류)",
+      "한국어 전문 가이드 동행"
+    ],
+    exc: [
+      "현장 필수 지불 — 투어 잔금 1인 €950 (현지 숙박비·무제한 리프트 패스 등 포함 · 현지에서 유로 현금 또는 당일 환율 기준 알프스투어 계좌이체 가능)",
+      "조식 외 전 일정 식사",
+      "케이블카 탑승 비용 및 가이드 케이블카 비용 (가이드 동행 시 여행자들이 나누어 부담 · 탑승은 선택)",
+      "여행자 보험 (출국 전 개별 가입)",
+      "투어 시작 전·종료 후 코르티나담페초까지 오가는 교통수단",
+      "기타 개인 경비"
+    ],
+    meeting: {
+      sub: "1일차 코르티나담페초 버스터미널에서 가이드를 만납니다",
+      time: "11:00",
+      timeNote: "1일차 11:00~11:30 가이드 미팅 (예정)",
+      place: "코르티나담페초 버스터미널",
+      placeNote: "베네치아 메스트레에서 오전 8시경 버스를 타면 오전 10:30~11:00에 도착합니다. 2026년부터 터미널 확장공사가 진행되어 위치가 바뀔 수 있으니 출발 전에 확인해 주세요."
+    },
+    price: [
+      { k: "3박 4일 · 계약금 (1인)", v: "950,000원 (알프스투어 기업은행 계좌 입금)" },
+      { k: "현지 필수 잔금 (1인)", v: "€950 (현지 숙박·리프트 패스 등 포함 · 현지 결제)" },
+      { k: "예상 합계 (1인 · 환산)", v: "약 2,400,000원" }
+    ],
+    priceNote: "계약금 1인 950,000원은 (주)알프스투어 기업은행 계좌로 입금(또는 마이리얼트립 예약 결제)합니다. 현지 잔금 €950(숙박·리프트 패스 등)은 현지에서 가이드에게 유로 현금으로 내시거나, 현금이 없으시면 현지 미팅 시 당일 환율로 환산해 알프스투어 계좌로 원화 이체하셔도 됩니다.",
+    must: [
+      { t: "최소 출발 인원", items: ["회차별 최소 4명, 4명 미만이면 투어가 취소될 수 있습니다.", "출발 60일 전까지 모객 인원을 확인해 진행 여부를 확정하고, 미달 시 결제 금액은 전액 환불됩니다.", "예약 접수만으로 출발이 확정되는 것은 아닙니다."] },
+      { t: "준비물", items: ["바람막이 자켓 필수", "우천 대비 우산 또는 우비", "편한 운동화 또는 등산화", "개인 세면도구와 일정에 필요한 의류", "개인경비, 보온병 또는 물통"] },
+      { t: "차량 · 수하물", items: ["회차별 최대 7명, 인원에 따라 5인승 SUV 또는 9인승 밴을 이용합니다.", "짐은 캐리어 1개 + 소형 배낭 1개로 제한합니다.", "유아용 카시트는 제공되지 않습니다."] },
+      { t: "숙박 · 싱글룸", items: ["객실은 예약 순서에 따라 남녀 구분 2인 1실로 배정됩니다.", "성비 불균형으로 1인 1실을 쓰게 되면 마지막 예약자에게 추가 비용이 발생합니다 — 2박 3일 300,000원 / 3박 4일 400,000원", "숙박은 지역별 3~4성급 호텔 2인 1실(싱글 베드 2개) 기준입니다."] },
+      { t: "예약 · 취소 규정", items: ["야외 하이킹 상품으로 신체가 허약한 분과 12세 미만 어린이는 예약이 제한됩니다.", "날씨와 현지 사정으로 일정이 변경될 수 있습니다.", "국외여행 표준약관 제6조(특약)에 따라 일반 소비자분쟁해결기준과 다른 취소수수료가 적용되며, 예약 확정 후에는 취소·환불이 되지 않습니다."] }
+    ],
+    faq: [
+      { q: "2027년 6~8월 이외에는 상품이 없나요?", a: "돌로미테 지역의 도로 상황과 케이블카·리프트 운행 시기, 숙소 가용 현황을 반영해 2027년 6월 8일(화)~8월 2일(월) 사이로 운영합니다. 등록된 출발일 외에는 진행이 어렵습니다." },
+      { q: "숙소의 형태와 객실 타입은 어떻게 되나요?", a: "여행 지역별 3~4성급 호텔 기준이며 기본은 2인 1실, 싱글 침대 2개가 있는 트윈룸입니다. 호텔과 객실은 현지 사정에 따라 달라질 수 있습니다." },
+      { q: "맞춤여행도 가능한가요?", a: "5인 이상 소그룹이면 별도로 문의해 주시면 맞춤여행 가능 여부와 일정을 상담해 드립니다. 현지 숙소·차량·관광지 운영 상황에 따라 진행 가능 여부가 달라질 수 있습니다." },
+      { q: "고산증이 생길 수 있나요?", a: "고산증은 해발 2,500m 이상에서 생길 수 있습니다. 이 투어는 케이블카로 올라가 잠시 머문 뒤 낮은 곳으로 내려오는 일정이라 고지대에 숙박하는 경우보다 위험이 낮습니다. 두통이나 메스꺼움이 느껴지면 가이드에게 바로 알려 주세요." },
+      { q: "어떤 옷을 챙기면 좋을까요?", a: "여름에도 높은 곳은 바람이 차갑습니다. 바람막이와 가벼운 보온용 겉옷을 챙겨 주세요." },
+      { q: "트레킹은 얼마나 걷나요?", a: "트레치메에서 약 3~4시간 걷고, 다른 구간은 코스에 따라 리프트와 케이블카를 이용합니다. 걷는 시간은 방문지마다 다릅니다." }
+    ],
+    review: {
+      label: "마이리얼트립 후기 23개 · 평균 4.9점 (3박 4일은 같은 상품의 옵션으로, 후기는 2박 3일 참가 기준)",
+      score: "4.9",
+      meta: "23개 후기 · 방문하기 편해요 / 친절해요 / 전문적이에요 / 사진과 동일해요",
+      quote: "2박 3일로는 부족했던 돌로미티!! 날씨와 현지 상황에 따라서 일정을 유연하게 조정해주어 최대한 많은 곳을 둘러볼 수 있었습니다.",
+      quoteBy: "마이리얼트립 후기 중"
+    },
+    ctaLabel: "2027년 6~7월 · 3박 4일 5회차",
+    ctaVal: "돌로미티 3박 4일 · 4~7명",
+    askText: "돌로미티 3박 4일 홈페이지 시안을 봤어요. 수정할 부분을 알려드릴게요."
+  },
+
+  /* ===== 2027년 9월 튀르키예 11일 (핵심 신상품) ===== */
+  turkiye: {
+    heroImg: "img/turkiye_hero.jpg",
+    heroAlt: "카파도키아 일출과 열기구",
+    badge: "2027.09.07(화) 단 1회 출발 · 추석연휴 · 9박 11일",
+    title: "추석연휴 튀르키예 일주 11일",
+    overviewTitle: "🗺️ 여정 개요 및 동선 지도",
+    sub: "이스탄불에서 다르다넬스·트로이·에게해·파묵칼레·지중해 안탈리아·카파도키아를 돌아 다시 이스탄불로.<br>터키항공 직항과 국내선 1회, <strong>카파도키아 일출 열기구 탑승까지 포함한 1인 670만 원</strong> 상품입니다.",
+    specs: [
+      { l: "출발 · 기간", v: "9/7(화)~9/17(금) · 9박 11일" },
+      { l: "출발 인원", v: "12명 이하 소그룹" },
+      { l: "항공", v: "터키항공 직항 + 국내선 1회" },
+      { l: "상품가", v: "1인 6,700,000원" }
+    ],
+    routeSub: "이스탄불 IN · 이스탄불 OUT · 지상 9일",
+    chainTitle: "여정 순서",
+    chain: ["이스탄불", "다르다넬스", "트로이", "아소스", "이즈미르·에페소스", "쉬린제", "파묵칼레", "안탈리아", "올림포스", "코니아", "카파도키아", "이스탄불"],
+    facts: [
+      ["출발 회차", "2027년 9월 7일(화) 단 1회 출발 · 추석 연휴 (다른 출발일 없음)"],
+      ["여행 기간", "2027년 9월 7일(화) ~ 9월 17일(금) / 9박 11일 (지상 9일)"],
+      ["항공", "터키항공 직항 — TK91 인천 23:20 → 이스탄불 04:55(+1) / TK90 이스탄불 01:45 → 인천 17:40"],
+      ["국내선", "카이세리(ASR) → 이스탄불(IST) TK2017 15:50 → 17:25 (8일차)"],
+      ["상품 성격", "유적·역사 + 지중해 + 카파도키아 자연, 이동이 많은 일주"],
+      ["숙박 기준", "지역별 4성급 호텔 2인 1실 8박 · 전 호텔 조식 (카파도키아 케이브 호텔 2박 포함)"],
+      ["식사", "전 일정 식사 포함 — 호텔 조식, 현지식 중·석식, 이스탄불 한식 2회"],
+      ["핵심 경쟁력", "카파도키아 일출 열기구 포함 · 노쇼핑 · 강제 옵션 0원 · 12명 이하 소그룹"]
+    ],
+    sched: {
+      title: "🗓️ 2027년 출발 일정",
+      sub: "연 1회 운영 · 9월 7일(화) 인천 출발 → 9월 17일(금) 인천 도착",
+      banner: "이 상품은 <strong>2027년 9월 7일(화) 단 1회</strong>만 출발합니다. 추석 연휴(9/15)를 현지에서 보내는 일정으로, 다른 출발일은 없습니다.",
+      months: [
+        { m: "2027년 9월", rounds: [
+          { dep: "9/7(화) 인천 23:20 출발", arr: "9/17(금) 인천 17:40 도착", tag: "단 1회 · 유일 회차", one: true, note: "9박 11일 · 이스탄불 입국 / 이스탄불 출국 · TK91 / TK2017 / TK90 · 12명 이하 소그룹" }
+        ] }
+      ],
+      note: "출발일과 항공 스케줄은 항공사 사정에 따라 조정될 수 있습니다. 확정 전 항공편명과 시간을 다시 확인해 주세요."
+    },
+    mapImg: "img/turkiye_map.png",
+    mapCap: "지도를 누르면 크게 볼 수 있습니다 (이스탄불 → 에게해 → 지중해 → 카파도키아 → 이스탄불)",
+    photoSub: "카파도키아 열기구부터 이스탄불 보스포루스까지",
+    photos: [
+      { img: "img/turkiye_balloon.jpg", t: "카파도키아 열기구", d: "7일차 일출 60분 · 상품가 포함" },
+      { img: "img/turkiye_cappadocia.jpg", t: "카파도키아", d: "파샤바 계곡 · 버섯 바위" },
+      { img: "img/turkiye_goreme.jpg", t: "괴레메 야외박물관", d: "바위를 깎아 만든 수도원 · 8일차" },
+      { img: "img/turkiye_istanbul.jpg", t: "이스탄불 술탄아흐메트", d: "아야소피아·블루모스크 스카이라인" },
+      { img: "img/turkiye_bosphorus.jpg", t: "보스포루스 유람선", d: "오르타케이 사원과 대교 · 8일차" },
+      { img: "img/turkiye_bazaar.jpg", t: "그랜드바자르", d: "60여 개 골목 · 4,000개 점포" },
+      { img: "img/turkiye_troy.jpg", t: "트로이", d: "목마와 유적지 · 2일차" },
+      { img: "img/turkiye_ephesus.jpg", t: "에페소스", d: "켈수스 도서관과 대리석 거리" },
+      { img: "img/turkiye_pamukkale.jpg", t: "파묵칼레", d: "히에라폴리스와 하얀 석회붕 · 3일차" },
+      { img: "img/turkiye_antalya.jpg", t: "안탈리아", d: "카레이치 구시가지와 지중해 항구" },
+      { img: "img/turkiye_olympos.jpg", t: "올림포스 케이블카", d: "타흐탈르산 2,365m · 5일차" }
+    ],
+    poster: "img/turkiye_poster.jpg",
+    posterCap: "2027년 9월 7일 출발 · 추석연휴 프리미엄 튀르키예 11일 계획표 (누르면 크게)",
+    trekTitle: "🎈 이 상품이 특별한 이유",
+    trekSub: "같은 11일이라도 포함되는 것이 다릅니다",
+    treks: [
+      { n: "포함 ①", d: "7일차 · 카파도키아", name: "일출 열기구 탑승 (60분)", info: "호텔 픽업 포함 · 상품가에 포함<br>현지에서 따로 사면 €200~320하는 선택 옵션입니다" },
+      { n: "포함 ②", d: "전 일정", name: "기사·가이드 팁까지 포함", info: "1인 1일 4유로 상당의 팁을 상품가에 넣었습니다<br>현지에서 따로 걷지 않습니다" },
+      { n: "포함 ③", d: "전 일정", name: "노쇼핑 · 강제 옵션 0원", info: "쇼핑점·강제 옵션 없이 안내한 일정 그대로<br>추가로 내실 것이 없습니다" },
+      { n: "포함 ④", d: "8일차", name: "국내선으로 카파도키아 → 이스탄불", info: "카이세리에서 TK2017로 한 시간 반<br>긴 육로 이동을 줄였습니다" },
+      { n: "포함 ⑤", d: "2·3일차", name: "트로이 · 아소스 · 히에라폴리스 입장료", info: "유적·박물관 입장료 11곳을 모두 상품가에 포함<br>현지에서 표를 사지 않습니다" },
+      { n: "포함 ⑥", d: "전 일정", name: "4성 호텔 + 전식", info: "지역별 4성급 2인 1실, 카파도키아는 케이브 호텔 2박<br>조식·중식·석식 모두 포함 (이스탄불 한식 2회)" }
+    ],
+    filters: [
+      { k: "all", label: "전체 11일" },
+      { k: "이스탄불·에게해", label: "이스탄불·에게해 (1~3일)" },
+      { k: "지중해", label: "지중해·안탈리아 (4~6일)" },
+      { k: "카파도키아", label: "카파도키아 (6~8일)" },
+      { k: "이스탄불", label: "이스탄불 (8~11일)" }
+    ],
+    days: [
+      { d: "1일차", date: "9/7(화)", c: "이스탄불·에게해", place: "인천 → 이스탄불", move: "항공 TK91 · 11시간",
+        lines: ["20:20 인천공항 집결 및 탑승 수속", "23:20 인천 출발 — 터키항공 TK91 직항", "기내 숙박 (이스탄불 04:55 도착 예정)"],
+        meals: "조: — / 중: — / 석: 기내식", note: "" },
+      { d: "2일차", date: "9/8(수)", c: "이스탄불·에게해", place: "이스탄불 · 다르다넬스 · 트로이 · 아소스", move: "전용차 + 차량 페리",
+        lines: ["04:55 이스탄불 도착 · 입국 후 가이드 미팅, 시내에서 아침식사", "다르다넬스 해협 차량 페리 횡단 → 차낙칼레", "트로이 유적지와 트로이 목마 → 아소스 아크로폴리스(아테나 신전)", "아이발륵(에게해 해변) 숙박"],
+        meals: "조: 현지식 / 중: 현지식 / 석: 호텔식", note: "새벽 도착이라 시내에서 아침을 먹고 바로 남쪽으로 내려갑니다." },
+      { d: "3일차", date: "9/9(목)", c: "이스탄불·에게해", place: "아이발륵 · 에페소스 · 쉬린제 · 파묵칼레", move: "전용차 장거리",
+        lines: ["아이발륵 출발 → 이즈미르 경유, 에페소스 고대도시", "쉬린제 마을 산책 (과일와인·전통 가옥)", "파묵칼레 이동 — 히에라폴리스 유적과 하얀 석회붕, 노천온천 족욕", "파묵칼레 숙박"],
+        meals: "조: 호텔식 / 중: 현지식 / 석: 호텔식", note: "수영복과 수영모를 준비하세요. 파묵칼레 온천호텔은 다른 지역보다 시설이 다소 오래되었습니다." },
+      { d: "4일차", date: "9/10(금)", c: "지중해", place: "파묵칼레 → 안탈리아", move: "전용차 · 유람선",
+        lines: ["파묵칼레 → 지중해의 도시 안탈리아로 이동", "이블리 미나레(38m)·하드리아누스 문·카레이치 구시가지", "마리나에서 지중해 유람선 탑승 (전세 2시간)", "안탈리아 숙박 (2박)"],
+        meals: "조: 호텔식 / 중: 현지식 / 석: 현지식", note: "" },
+      { d: "5일차", date: "9/11(토)", c: "지중해", place: "안탈리아 · 케메르 · 올림포스산", move: "전용차 + 케이블카",
+        lines: ["케메르 이동 → 올림포스 텔레페릭으로 타흐탈르산 2,365m 왕복", "지중해와 타우루스 산맥을 한 번에 보는 전망", "안탈리아 박물관 관람 후 안탈리아 복귀 (2박째)"],
+        meals: "조: 호텔식 / 중: 현지식 / 석: 현지식", note: "" },
+      { d: "6일차", date: "9/12(일)", c: "카파도키아", place: "안탈리아 → 코니아 → 카파도키아", move: "전용차 장거리",
+        lines: ["안탈리아 출발 → 실크로드 도시 코니아", "메블라나 박물관·코니아 중식", "카파도키아 이동 · 케이브 호텔 체크인 (2박)"],
+        meals: "조: 호텔식 / 중: 현지식 / 석: 호텔식", note: "" },
+      { d: "7일차", date: "9/13(월)", c: "카파도키아", place: "카파도키아 — 열기구 · 데린쿠유 · 파샤바", move: "전용차 + 열기구",
+        lines: ["일출에 맞춰 카파도키아 열기구 탑승 (60분 · 호텔 픽업 포함)", "데린쿠유 지하도시 (초기 기독교인들의 지하 피난도시)", "우치히사르 비둘기 골짜기 · 파샤바 계곡(버섯 바위)", "카파도키아 숙박 (2박째)"],
+        meals: "조: 호텔식 / 중: 현지식 / 석: 호텔식", note: "열기구는 기상 조건에 따라 운항이 취소될 수 있습니다. 취소 시 지상 일정으로 대체합니다." },
+      { d: "8일차", date: "9/14(화)", c: "카파도키아", place: "괴레메 · 카이세리 → 이스탄불", move: "항공 TK2017 1시간 35분",
+        lines: ["괴레메 골짜기와 괴레메 야외박물관 (암흑교회 제외)", "중식 후 카이세리 공항 → TK2017 15:50 출발, 이스탄불 17:25 도착", "석식 후 보스포루스 해협 유람선 (전세 2시간)"],
+        meals: "조: 호텔식 / 중: 현지식 / 석: 호텔식", note: "" },
+      { d: "9일차", date: "9/15(수)", c: "이스탄불", place: "이스탄불 역사·문화 집중투어", move: "도보 · 트램",
+        lines: ["톱카프 궁전 (하렘 포함 관람)", "아야소피아 · 블루모스크 · 술탄하메트 광장", "갈라타 탑 · 탁심 광장 · 그랜드바자르", "한식 석식 후 호텔 (이스탄불 2박)"],
+        meals: "조: 호텔식 / 중: 현지식 / 석: 한식", note: "추석 당일입니다. 술탄하메트 일대는 도보·트램으로 움직입니다." },
+      { d: "10일차", date: "9/16(목)", c: "이스탄불", place: "이스탄불 자유일정 → 공항", move: "전용차 · 심야 샌딩",
+        lines: ["오전 자유일정 — 그랜드바자르·탁심 쇼핑, 카페", "호텔 조식 후 짐 정리 (늦은 체크아웃은 호텔에 문의)", "한식 석식 후 공항으로 이동 — TK90 01:45 출발"],
+        meals: "조: 호텔식 / 중: 현지식 / 석: 한식", note: "원문 일정표의 이 날짜 칸이 비어 있어 자유일정으로 잡았습니다. 확정 전 조정 가능합니다." },
+      { d: "11일차", date: "9/17(금)", c: "이스탄불", place: "이스탄불 → 인천", move: "항공 TK90 직항",
+        lines: ["01:45 이스탄불 출발 — 터키항공 TK90 직항", "17:40 인천국제공항 도착 후 일정 종료"],
+        meals: "조: 기내식 / 중: 기내식 / 석: —", note: "" }
+    ],
+    inc: [
+      "왕복 국제선 항공권 (터키항공 직항) 및 유류할증료·제세공과금",
+      "카이세리 → 이스탄불 국내선 1회 (TK2017)",
+      "지역별 4성급 호텔 8박 (2인 1실) 및 전 호텔 조식 — 카파도키아 케이브 호텔 2박 포함",
+      "전 일정 식사 — 현지식 중·석식, 이스탄불 한식 2회 (기내식 포함)",
+      "일정 내 유적·박물관 입장료 — 트로이 · 아소스 · 히에라폴리스·파묵칼레 · 안탈리아 박물관 · 데린쿠유 · 파샤바 · 괴레메 · 톱카프 궁전 · 아야소피아 · 갈라타 탑",
+      "올림포스 텔레페릭(타흐탈르산 2,365m) 왕복 탑승",
+      "카파도키아 일출 열기구 탑승 (60분 스탠다드 · 호텔 픽업 포함)",
+      "전용 차량 (31인승 미디버스 · 12명이 넓게 탑승 · 기사 포함) 및 이스탄불 시내 차량, 다르다넬스 차량 페리",
+      "문화관광부 공인 영어 가이드 동행 9일",
+      "기사·가이드 팁 및 식수·간식",
+      "여행자보험"
+    ],
+    exc: [
+      "개인 경비 · 음료·주류 및 자유일정 비용",
+      "에페소스 유적 유료 입장료 (외국인 €40) — 현재 상품가에 포함되어 있지 않습니다",
+      "열기구 외 추가 체험 (ATV·승마 등) 및 개인 선택 관광",
+      "싱글룸 사용 시 추가 요금 (별도 문의)",
+      "여권·비자 등 개인 서류 비용",
+      "기상·천재지변으로 인한 일정 변경 시 추가 비용"
+    ],
+    price: [
+      { k: "상품가 (1인 · 2인 1실)", v: "6,700,000원" },
+      { k: "카파도키아 일출 열기구", v: "포함 (추가 비용 없음)" },
+      { k: "쇼핑 · 강제 옵션", v: "없음 (0원)" },
+      { k: "기사 · 가이드 팁", v: "포함" }
+    ],
+    priceNote: "항공·숙박·전식·입장료·열기구·차량·영어가이드·팁까지 포함한 1인 가격입니다. 12명 이하 소그룹으로 진행하며, 1인 1실 사용 시 추가 요금이 있습니다. 예약금과 취소 규정은 확정 후 별도로 안내드립니다.",
+    must: [
+      { t: "출발 · 인원", items: ["2027년 9월 7일(화) 단 1회 출발입니다. 다른 출발일은 없습니다.", "12명 이하 소그룹으로 진행합니다.", "출발 인원 미달 시 일정이 변경되거나 취소될 수 있습니다."] },
+      { t: "항공 · 국내선", items: ["터키항공 직항 TK91 / TK90과 국내선 TK2017을 이용합니다.", "항공 시각은 2027년 하계 스케줄 기준으로, 항공사 사정에 따라 바뀔 수 있습니다.", "10명 이상은 단체 발권으로 진행되며, 좌석 확보 후 좌석 지정이 어려울 수 있습니다."] },
+      { t: "카파도키아 열기구", items: ["일출 열기구 60분 탑승이 상품가에 포함되어 있습니다.", "기상 조건에 따라 운항이 취소될 수 있으며, 이때는 지상 일정으로 대체합니다.", "만 6세 미만·임산부·심장질환자는 탑승이 제한될 수 있습니다."] },
+      { t: "준비물 · 현지 유의", items: ["파묵칼레 온천용 수영복·수영모 (현지 대여·구매 불가)", "걷기 편한 신발과 모자·자외선 차단 (유적지는 햇볕이 강합니다)", "사원 관람용으로 어깨·무릎을 가리는 복장을 준비해 주세요."] }
+    ],
+    faq: [
+      { q: "열기구는 정말 추가 비용 없이 타나요?", a: "네. 카파도키아 일출 열기구 60분 탑승과 호텔 픽업이 1인 상품가 6,700,000원에 포함되어 있습니다. 현지에서 따로 결제하지 않으십니다. 다만 기상 조건으로 운항이 취소되면 지상 일정으로 대체되며, 그 경우의 처리 기준은 확정 후 함께 안내드립니다." },
+      { q: "쇼핑이나 현지 옵션이 있나요?", a: "쇼핑점 방문과 강제 옵션은 없습니다. 기사·가이드 팁도 상품가에 포함되어 현지에서 따로 걷지 않습니다." },
+      { q: "12명이 안 모이면 어떻게 되나요?", a: "12명 이하 소그룹으로 모집하며, 최소 인원이 모이지 않으면 일정 변경이나 취소를 안내드립니다. 추석 연휴 구간이라 항공 좌석이 먼저 마감될 수 있으니 일정이 정해지면 일찍 알려 주세요." },
+      { q: "에페소스는 유료 입장인가요?", a: "일정에 에페소스 고대도시를 넣었지만, 유적 유료 구역 입장료(외국인 €40)는 현재 상품가에 포함되어 있지 않습니다. 필요하시면 상담 시 함께 정리해 드립니다." }
+    ],
+    faqSub: "이 상품에서 가장 많이 받는 질문 4가지",
+    ctaLabel: "2027.09.07(화) 단 1회 · 9박 11일",
+    ctaVal: "1인 670만 원 올인 · 12명 이하",
+    askText: "2027년 9월 튀르키예 11일 홈페이지 시안을 봤어요. 수정할 부분을 알려드릴게요."
+  }
+};
+
+let currentProd = 'balkan';
+
+function renderProduct(key) {
+  currentProd = key;
+  const p = PRODUCTS[key];
+
+  document.querySelectorAll('.prod-tab').forEach(b => {
+    b.classList.toggle('active', b.dataset.prod === key);
+  });
+
+  document.getElementById('heroSection').innerHTML = `
+    <img class="hero-bg" src="${p.heroImg}" alt="${p.heroAlt}">
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <div class="hero-badge">${p.badge}</div>
+      <h1>${p.title}</h1>
+      <p class="hero-sub">${p.sub}</p>
+      <div class="hero-specs">
+        ${p.specs.map(s => `<div class="spec-box"><div class="spec-label">${s.l}</div><div class="spec-val">${s.v}</div></div>`).join('')}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('overview').innerHTML = `
+    <div class="sec-head">
+      <h2 class="sec-title">${p.overviewTitle || '🗺️ 여정 개요 및 동선 지도'}</h2>
+      <span class="sec-sub">${p.routeSub}</span>
+    </div>
+    <div class="overview-grid">
+      <div class="card">
+        <strong>${p.chainTitle}</strong>
+        <div class="country-chain">${p.chain.map(c => `<span class="c-pill">${c}</span>`).join('')}</div>
+        <div class="fact-list">
+          ${p.facts.map(([k, v]) => `<div class="fact-row"><span class="fact-k">${k}</span><span class="fact-v">${v}</span></div>`).join('')}
+        </div>
+      </div>
+      <div class="card map-card">
+        <img class="map-thumb" src="${p.mapImg}" alt="${p.mapCap}" onclick="openLightbox('${p.mapImg}')">
+        <div class="map-cap">${p.mapCap}</div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('sched').innerHTML = p.sched ? `
+    <div class="sec-head">
+      <h2 class="sec-title">${p.sched.title}</h2>
+      <span class="sec-sub">${p.sched.sub || ''}</span>
+    </div>
+    ${p.sched.banner ? `<div class="sched-banner">${p.sched.banner}</div>` : ''}
+    <div class="sched-wrap">
+      ${p.sched.months.map(mo => `
+        <div class="sched-month">
+          <div class="sched-mlabel">${mo.m}<span>${mo.rounds.length}회차</span></div>
+          <div class="sched-rounds">
+            ${mo.rounds.map(r => `
+              <div class="sched-round${r.one ? ' one' : ''}">
+                <span class="sr-dep">${r.dep}</span>
+                <span class="sr-arrow">→</span>
+                <span class="sr-arr">${r.arr}</span>
+                <span class="sr-tag${r.one ? ' one' : ''}">${r.tag || '예약가능'}</span>
+                ${r.note ? `<span class="sr-note">※ ${r.note}</span>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    ${p.sched.note ? `<div class="sched-note">※ ${p.sched.note}</div>` : ''}
+  ` : '';
+
+  document.getElementById('photos').innerHTML = `
+    <div class="sec-head">
+      <h2 class="sec-title">📸 주요 하이라이트</h2>
+      <span class="sec-sub">${p.photoSub}</span>
+    </div>
+    <div class="photo-strip">
+      ${p.photos.map(ph => `
+        <div class="photo-tile">
+          <img src="${ph.img}" alt="${ph.t}" onclick="openLightbox('${ph.img}')" style="cursor:zoom-in">
+          <div class="photo-meta">
+            <div class="photo-title">${ph.t}</div>
+            <div class="photo-desc">${ph.d}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    ${p.cards ? `
+    <div class="sec-head" style="margin-top:26px">
+      <h2 class="sec-title">📋 한눈에 보기</h2>
+      <span class="sec-sub">이미지를 누르면 크게 볼 수 있습니다</span>
+    </div>
+    <div class="card-strip">
+      ${p.cards.map(c => `
+        <div class="info-tile">
+          <img src="${c.img}" alt="${c.cap}" onclick="openLightbox('${c.img}')">
+          <div class="cap">${c.cap}</div>
+        </div>
+      `).join('')}
+    </div>` : ''}
+    ${p.poster ? `
+    <div class="sec-head" style="margin-top:26px">
+      <h2 class="sec-title">📋 한 장으로 보는 일정표</h2>
+      <span class="sec-sub">이미지를 누르면 크게 볼 수 있습니다</span>
+    </div>
+    <div class="card poster-card">
+      <img class="poster-img" src="${p.poster}" alt="${p.posterCap || p.title}" onclick="openLightbox('${p.poster}')">
+      <div class="poster-cap">${p.posterCap || ''}</div>
+    </div>` : ''}
+  `;
+
+  document.getElementById('trekking').innerHTML = `
+    <div class="sec-head">
+      <h2 class="sec-title">${p.trekTitle}</h2>
+      <span class="sec-sub">${p.trekSub}</span>
+    </div>
+    <div class="trek-grid">
+      ${p.treks.map(t => `
+        <div class="trek-card">
+          <div class="trek-top"><span class="trek-num">${t.n}</span><span class="trek-day">${t.d}</span></div>
+          <div class="trek-name">${t.name}</div>
+          <div class="trek-info">${t.info}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  document.getElementById('itinerary').innerHTML = `
+    <div class="sec-head">
+      <h2 class="sec-title">📅 ${p.itinTitle || '일자별 상세 일정'} (${p.days.length}일)</h2>
+      <span class="sec-sub">${p.filters ? '구간 버튼을 눌러 해당 일차만 모아 볼 수 있습니다' : '코스 이름을 누르면 상세 일정이 열립니다'}</span>
+    </div>
+    ${p.filters ? `
+    <div class="filter-bar" id="countryFilters">
+      ${p.filters.map((f, i) => `<button class="f-btn ${i===0?'active':''}" data-c="${f.k}">${f.label}</button>`).join('')}
+    </div>` : ''}
+    <div class="day-list" id="dayList">
+      ${p.days.map((item, idx) => `
+        <div class="day-item ${idx < (p.openDays || 2) ? 'open' : ''}" data-country="${item.c || ''}">
+          <button class="day-btn" type="button">
+            <div class="day-left">
+              <span class="day-badge">${item.d}</span>
+              <div class="day-head-text">
+                <div class="day-title">${item.place}</div>
+                <div class="day-meta">${[item.date, item.c, item.move].filter(Boolean).join(' · ')}</div>
+              </div>
+            </div>
+            <span class="day-chev">▼</span>
+          </button>
+          <div class="day-body">
+            <div class="day-lines">${item.lines.map(l => `<div>• ${l}</div>`).join('')}</div>
+            ${item.meals ? `<span class="day-meals">${item.meals}</span>` : ''}
+            ${item.note ? `<div class="day-note">※ ${item.note}</div>` : ''}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  document.getElementById('incexc').innerHTML = `
+    <div class="sec-head"><h2 class="sec-title">📋 포함 및 불포함 안내</h2></div>
+    <div class="two-col">
+      <div class="card">
+        <strong>✅ 포함 사항</strong>
+        <ul class="inc-list">${p.inc.map(x => `<li><span>•</span><span>${x}</span></li>`).join('')}</ul>
+      </div>
+      <div class="card">
+        <strong>ℹ️ 불포함 및 참고</strong>
+        <ul class="inc-list">${p.exc.map(x => `<li><span>•</span><span>${x}</span></li>`).join('')}</ul>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('guide').innerHTML = p.meeting ? `    <div class="sec-head">
+      <h2 class="sec-title">🕒 이용 안내</h2>
+      <span class="sec-sub">${p.meeting.sub || ''}</span>
+    </div>
+    <div class="card meet-card">
+      <div class="meet-grid">
+        <div>
+          <div class="meet-label">만나는 시간</div>
+          <div class="meet-time">${p.meeting.time}</div>
+          <div class="meet-cap">${p.meeting.timeNote || ''}</div>
+        </div>
+        <div>
+          <div class="meet-label">만나는 장소</div>
+          <div class="meet-place">${p.meeting.place}</div>
+          <div class="meet-cap">${p.meeting.placeNote || ''}</div>
+        </div>
+        <div>
+          <div class="meet-label">끝나는 시간</div>
+          <div class="meet-time">${p.id === 'dolomiti23' ? '3일차 13:00' : '4일차 13:00'}</div>
+          <div class="meet-cap">투어 종료 · 개별 해산</div>
+        </div>
+        <div>
+          <div class="meet-label">끝나는 장소</div>
+          <div class="meet-place">코르티나담페초 버스터미널</div>
+          <div class="meet-cap">만나는 곳과 동일</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head" style="margin-top:24px">
+      <h2 class="sec-title">💳 참가 비용 <span class="tag-dolo">마이리얼트립 판매 기준</span></h2>
+    </div>
+    <div class="card">
+      <div class="price-box">
+        ${p.price.map(r => `<div class="price-row"><span>${r.k}</span><strong>${r.v}</strong></div>`).join('')}
+      </div>
+      <div class="price-note">${p.priceNote}</div>
+    </div>
+
+    <div class="sec-head" style="margin-top:24px">
+      <h2 class="sec-title">📌 필수 확인 사항</h2>
+      <span class="sec-sub">예약 전에 꼭 확인해 주세요</span>
+    </div>
+    <div class="info-grid">
+      ${p.must.map(m => `
+        <div class="card">
+          <div class="info-h">${m.t}</div>
+          <ul class="mini-list">${m.items.map(x => `<li><span class="b">·</span><span>${x}</span></li>`).join('')}</ul>
+        </div>
+      `).join('')}
+    </div>
+  ` : (p.price ? `
+    <div class="sec-head">
+      <h2 class="sec-title">💳 참가 비용</h2>
+      <span class="sec-sub">1인 기준 · 2인 1실</span>
+    </div>
+    <div class="card">
+      <div class="price-box">
+        ${p.price.map(r => `<div class="price-row"><span>${r.k}</span><strong>${r.v}</strong></div>`).join('')}
+      </div>
+      <div class="price-note">${p.priceNote || ''}</div>
+    </div>
+    ${p.must ? `
+    <div class="sec-head" style="margin-top:24px">
+      <h2 class="sec-title">📌 필수 확인 사항</h2>
+      <span class="sec-sub">예약 전에 꼭 확인해 주세요</span>
+    </div>
+    <div class="info-grid">
+      ${p.must.map(m => `
+        <div class="card">
+          <div class="info-h" style="color:var(--forest)">${m.t}</div>
+          <ul class="mini-list">${m.items.map(x => `<li><span class="b" style="color:var(--forest)">·</span><span>${x}</span></li>`).join('')}</ul>
+        </div>
+      `).join('')}
+    </div>` : ''}
+  ` : '');
+
+  document.getElementById('faq').innerHTML = p.faq ? `
+    <div class="sec-head">
+      <h2 class="sec-title">❓ 자주 묻는 질문</h2>
+      <span class="sec-sub">${p.faqSub || '상품 페이지 FAQ를 그대로 옮겼습니다'}</span>
+    </div>
+    <div class="faq-list">
+      ${p.faq.map(f => `
+        <div class="faq-item">
+          <button class="faq-q" type="button"><span class="qm">Q</span><span>${f.q}</span></button>
+          <div class="faq-a">${f.a}</div>
+        </div>
+      `).join('')}
+    </div>
+  ` : '';
+
+  document.getElementById('review').innerHTML = p.review ? `
+    <div class="sec-head">
+      <h2 class="sec-title">⭐ 실제 후기</h2>
+      <span class="sec-sub">${p.review.label}</span>
+    </div>
+    <div class="card">
+      <div class="review-box">
+        <div class="rv-score">${p.review.score}</div>
+        <div class="rv-meta">${p.review.meta}</div>
+      </div>
+      <div class="rv-quote">“${p.review.quote}”<div class="rv-meta" style="margin-top:8px">— ${p.review.quoteBy}</div></div>
+    </div>
+  ` : '';
+
+  ['sched', 'guide', 'faq', 'review'].forEach(id => {
+    const el = document.getElementById(id);
+    const on = (id === 'guide') ? !!(p.meeting || p.price) : !!p[id];
+    el.style.display = on ? '' : 'none';
+  });
+
+  document.getElementById('stickyCta').innerHTML = `
+    <div class="sticky-inner">
+      <div class="price-wrap">
+        <div class="price-label">${p.ctaLabel}</div>
+        <div class="price-val">${p.ctaVal}</div>
+      </div>
+      <div class="cta-btns">
+        <a class="cta-call" href="tel:027525800">전화상담</a>
+        <a class="cta-ask" href="prompt:${p.askText || '알프스투어 홈페이지 시안에 요금이나 문구를 수정하고 싶어요.'}">시안 피드백</a>
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll('#dayList .day-btn').forEach(btn => {
+    btn.addEventListener('click', () => btn.closest('.day-item').classList.toggle('open'));
+  });
+
+  document.querySelectorAll('#faq .faq-q').forEach(btn => {
+    btn.addEventListener('click', () => btn.closest('.faq-item').classList.toggle('open'));
+  });
+
+  const cfBar = document.getElementById('countryFilters');
+  if (cfBar) cfBar.addEventListener('click', (e) => {
+    const btn = e.target.closest('.f-btn');
+    if (!btn) return;
+    document.querySelectorAll('#countryFilters .f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const c = btn.dataset.c;
+    document.querySelectorAll('#dayList .day-item').forEach(item => {
+      const match = (c === 'all' || item.dataset.country === c);
+      item.classList.toggle('hidden', !match);
+      if (c !== 'all' && match) item.classList.add('open');
+    });
+  });
+}
+
+document.querySelectorAll('.prod-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    renderProduct(tab.dataset.prod);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+function openLightbox(src) {
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+
+renderProduct('dolo2');
+</script>
+</body>
+</html>
