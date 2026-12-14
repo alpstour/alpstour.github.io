@@ -432,6 +432,167 @@
   .trek-name { font-size: 15px; font-weight: 700; }
   .trek-info { font-size: 13px; color: var(--text-muted); }
 
+  /* Lift & Cable Car Guide — 일차별 동선·리프트 */
+  .lift-intro {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-size: 13.5px;
+  }
+  .lift-intro .li-sub { color: var(--text-muted); font-size: 12.5px; margin-top: 6px; }
+
+  .pass-band {
+    background: linear-gradient(135deg, #14382A 0%, #245C43 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 18px 18px 16px;
+    margin-bottom: 16px;
+  }
+  .pass-eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; color: #F2D9A0; }
+  .pass-title { font-size: 17px; font-weight: 800; line-height: 1.42; margin-top: 5px; letter-spacing: -0.02em; }
+  .pass-desc { font-size: 12.5px; opacity: 0.86; margin-top: 7px; line-height: 1.62; }
+  .pass-chips { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 13px; }
+  @media (min-width: 620px) { .pass-chips { grid-template-columns: 1fr 1fr; } }
+  .pass-chip {
+    background: rgba(255,255,255,0.11);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .pass-chip b { display: block; font-size: 13.5px; font-weight: 800; }
+  .pass-chip span { display: block; font-size: 11.5px; opacity: 0.82; margin-top: 2px; }
+  .pass-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 13px; }
+  .pass-stat {
+    background: rgba(255,255,255,0.95);
+    border-radius: 10px;
+    padding: 9px 8px;
+    color: #14382A;
+    text-align: center;
+    min-width: 0;
+  }
+  .pass-stat b { display: block; font-size: 16px; font-weight: 900; letter-spacing: -0.02em; }
+  .pass-stat span { display: block; font-size: 10px; font-weight: 700; opacity: 0.74; margin-top: 1px; line-height: 1.35; }
+
+  .lift-day {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .lift-day-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .lift-day-num {
+    background: var(--forest);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .lift-day-route { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 700; line-height: 1.45; }
+  .lift-sum {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--gold);
+    background: var(--gold-bg);
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .lift-day-body { padding: 14px 16px 16px; display: grid; gap: 14px; }
+  @media (min-width: 900px) {
+    .lift-day-body { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); align-items: start; }
+  }
+  .lift-maps { display: grid; gap: 10px; min-width: 0; }
+  .lift-map { min-width: 0; }
+  .lift-map img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    cursor: zoom-in;
+  }
+  .lift-map figcaption { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; margin-top: 5px; }
+  .lift-table-wrap { min-width: 0; }
+  .lift-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .lift-table col.c-name { width: auto; }
+  .lift-table col.c-fare { width: 56px; }
+  .lift-table col.c-hrs { width: 94px; }
+  .lift-table th {
+    text-align: left;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--text-muted);
+    padding: 0 6px 6px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .lift-table td { padding: 8px 6px 8px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .lift-table tr:last-child td { border-bottom: none; }
+  .lt-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--forest-light);
+    color: var(--forest);
+    font-size: 10px;
+    font-weight: 900;
+    margin-right: 5px;
+    vertical-align: 1px;
+  }
+  @media (prefers-color-scheme: dark) { .lt-num { color: #A9DFBF; } }
+  .lt-name { font-weight: 700; font-size: 12.5px; line-height: 1.36; }
+  .lt-en { display: block; font-size: 10.5px; font-weight: 500; color: var(--text-muted); margin-top: 1px; }
+  .lt-fare { font-weight: 800; font-size: 12.5px; color: var(--forest); white-space: nowrap; }
+  @media (prefers-color-scheme: dark) { .lt-fare { color: #A9DFBF; } }
+  .lt-hrs { font-size: 11px; color: var(--text-muted); line-height: 1.42; }
+  .lt-hrs span { display: block; }
+  .lift-table tr.sub .lt-name { font-weight: 600; font-size: 12px; color: var(--text-muted); padding-left: 22px; }
+  .lift-table tr.sub .lt-fare { font-weight: 700; font-size: 11.5px; color: var(--text-muted); }
+  .lt-tag {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 5px;
+    margin-left: 4px;
+    vertical-align: 1px;
+    background: var(--gold-bg);
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .lift-note {
+    margin-top: 11px;
+    font-size: 12px;
+    line-height: 1.62;
+    background: var(--bg);
+    border-left: 3px solid var(--forest-mid);
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .lift-note.warn { background: var(--gold-bg); border-left-color: var(--gold); }
+  .lift-note b { font-weight: 800; }
+  .lift-foot {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    line-height: 1.62;
+  }
+
   /* Filter Chips */
   .filter-bar {
     display: flex;
@@ -865,6 +1026,7 @@
       <a href="#overview">상품개요</a>
       <a href="#sched">출발일정</a>
       <a href="#photos">하이라이트</a>
+      <a href="#lifts" id="navLifts">동선·리프트</a>
       <a href="#itinerary">일정·코스</a>
       <a href="#incexc">포함·불포함</a>
       <a href="#inquiry">상담문의</a>
@@ -954,6 +1116,7 @@
   <section id="sched" class="section"></section>
   <section id="photos" class="section"></section>
   <section id="trekking" class="section"></section>
+  <section id="lifts" class="section"></section>
   <section id="itinerary" class="section"></section>
   <section id="incexc" class="section"></section>
   <section id="guide" class="section"></section>
@@ -1777,6 +1940,195 @@ const PRODUCTS = {
   }
 };
 
+/* ===== 돌로미티 일차별 동선·케이블카·리프트 목록 =====
+   2026-12-15 대표가 보낸 Word 원본 두 개
+   ("2027 2박3일 일차별 이동동선 과 리프트 탑승 목록 정리",
+    "2027 3박 4일 일차별 이동동선 과 리프트 탑승 목록 정리")의
+   일차별 지도와 표를 그대로 옮겼습니다. 요금은 개별 발권 기준 1인 왕복 요금입니다. */
+
+/* 발 가르데나(가르데나 계곡) 세체다·알페 디 시우시 하루 — 2박3일 2일차 · 3박4일 3일차 공통 */
+const LIFTS_GARDENA_DAY = [
+  { n: "1", name: "포르도이 고개", en: "Passo Pordoi", fare: "30€", open: "5월 23일부터", time: "09:00–17:00" },
+  { n: "2", name: "삿소롱고 흰바구니 케이블카", en: "Forcella Sassolungo", fare: "45€", open: "6월 6일부터", time: "08:15–17:00" },
+  { n: "3", name: "세체다", en: "Seceda", fare: "74€", open: "5월 30일부터", time: "08:30–17:30", tag: "탑승시간 예약" },
+  { sub: true, name: "세체다 내부 스키리프트", en: "Fermeda", fare: "15€", open: "6월 19일부터", time: "09:00–17:00" },
+  { n: "4", name: "세체다 콜라이저", en: "Col Raiser", fare: "34€", open: "6월 14일부터", time: "08:30–17:30" },
+  { n: "5", name: "시우시 (세체다–시우시)", en: "Alpe di Siusi", fare: "41€", open: "5월 16일부터", time: "08:30–18:00" },
+  { sub: true, name: "시우시 내부 스키리프트", en: "Al Sole", fare: "15€", open: "6월 19일부터", time: "09:00–17:30" },
+  { n: "6", name: "시우시–콤파치", en: "Seis am Schlern · Compatsch", fare: "30€", open: "5월 21일부터", time: "08:00–18:00" },
+  { sub: true, name: "시우시 파노라마 스키리프트", en: "Panorama", fare: "15€", open: "개장일 미정", time: "" },
+  { n: "7", name: "콜포스코 플랜스", en: "Plans", fare: "17.00€", open: "개장일 미정", time: "" },
+  { sub: true, name: "콜포스코 프라라", en: "Prara", fare: "18.50€", open: "개장일 미정", time: "" },
+  { n: "8", name: "알타 바디아 콜포스코", en: "Colfosco", fare: "16.50€", open: "6월 13일부터", time: "08:30–17:30" },
+  { sub: true, name: "알타 바디아 콜프라다", en: "Col Pradat", fare: "16.00€", open: "개장일 미정", time: "" }
+];
+
+/* 트레치메 첫날 — 2박3일·3박4일 1일차 공통 */
+const LIFTS_TRECIME_DAY = [
+  { n: "1", name: "팔로리아 (코르티나담페초)", en: "Faloria", fare: "32€", open: "6월 20일부터", time: "08:30–16:30" },
+  { n: "2", name: "크리스탈로 암봉", en: "Rio Gere – Son Forca", fare: "24€", open: "6월 20일부터", time: "08:30–16:30" },
+  { n: "6", name: "트레치메 셔틀버스", en: "Tre Cime shuttle bus", fare: "20€", open: "투어비 포함", time: "아우론조 산장 출발", tag: "투어비 포함" },
+  { n: "7", name: "아우론조 산장 2,333m", en: "Rifugio Auronzo", fare: "–", open: "트레치메 트레킹 출발점", time: "화장실(유료) · 식당" }
+];
+
+/* 마지막 날 — 2박3일 3일차 · 3박4일 4일차 공통 */
+const LIFTS_LAST_DAY = [
+  { n: "1", name: "토파나", en: "Tofana", fare: "45€", open: "6월 13일부터", time: "09:00–17:00", tag: "일정 상담" },
+  { n: "2", name: "라가주오이", en: "Passo Falzarego · Lagazuoi", fare: "30€", open: "5월 30일부터", time: "09:00–17:00" },
+  { n: "3", name: "친퀘토리", en: "Cinque Torri", fare: "28€", open: "6월 6일부터", time: "09:00–17:00" }
+];
+
+const DOLO_LIFTS = {
+  dolo2: {
+    intro: "코르티나담페초에서 만나 트레치메·발 가르데나·팔자레고를 도는 3일의 실제 이동 동선입니다. 일차별 지도에 그날 탈 수 있는 케이블카·리프트 번호를 표시했고, 옆 표에 개별 왕복 요금과 개장일·운영시간을 원본 그대로 옮겼습니다.",
+    introSub: "요금은 1인 왕복 기준입니다. 6월 중순 이전 출발 회차는 개장일이 늦은 리프트가 있어 현지에서 코스가 조정됩니다.",
+    pass: {
+      eyebrow: "UNLIMITED LIFT PASS · 2종 무제한",
+      title: "개별 발권하면 1인당 €526 — 이 전 구간을 2종 무제한 패스로",
+      desc: "수퍼 썸머 카드(SuperSummer) + 발 가르데나 카드(Val Gardena)를 1인당 각 1장씩 전원 제공합니다. 아래 일차별 요금을 하루 한 번씩만 탑승해도 €526이고, 패스로는 오르내릴 때마다 다시 탈 수 있습니다.",
+      cards: [
+        { t: "수퍼 썸머 카드", d: "SuperSummer · 코르티나담페초 권역 (팔로리아·크리스탈로·토파나·라가주오이·친퀘토리 등)" },
+        { t: "발 가르데나 카드", d: "Val Gardena · 가르데나 계곡 권역 (세체다·콜 라이저·알페 디 시우시·콤파치 등)" }
+      ],
+      stats: [
+        { v: "€526", l: "개별 발권 시 합계 · 2박 3일" },
+        { v: "2종", l: "수퍼 썸머 + 발 가르데나" },
+        { v: "각 1장", l: "1인당 전원 제공" }
+      ]
+    },
+    days: [
+      {
+        n: "1일차",
+        route: "코르티나담페초 → 미주리나 호수 → 크리스탈로 → 트레치메 라바레도",
+        sum: "€56 · 셔틀 제외",
+        maps: [
+          { img: "img/dolo_route_d1.jpg", cap: "1일차 3D 동선 — 1 팔로리아(코르티나담페초) · 2 크리스탈로(리오 제레–손 포르카) · 6 트레치메 셔틀버스 승차장 · 7 아우론조 산장 2,333m" },
+          { img: "img/dolo_route_d1_trecime.jpg", cap: "트레치메 권역 안내도 — 코르티나담페초·미주리나 호수·아우론조 산장 위치" }
+        ],
+        lifts: LIFTS_TRECIME_DAY,
+        notes: [
+          { t: "아우론조 산장(2,333m)은 트레치메 3형제봉 트레킹 출발점입니다. 화장실은 유료이고 식당이 있으며, 왕복 셔틀버스 20유로는 <b>투어비에 포함</b>되어 있습니다." }
+        ]
+      },
+      {
+        n: "2일차",
+        route: "포르도이 고개 → 삿소롱고 → 세체다 → 알페 디 시우시 → 알타 바디아",
+        sum: "€367",
+        maps: [
+          { img: "img/dolo_route_d2_cortina.jpg", cap: "2일차 3D 동선 — 1 포르도이 · 2 삿소롱고 흰바구니 · 3 세체다 · 4 콜 라이저 · 5 알페 디 시우시 · 6 콤파치 · 7–8 콜포스코·알타 바디아" },
+          { img: "img/dolo_route_gardena.jpg", cap: "발 가르데나 세체다·알페 디 시우시 권역 안내도 — 셀라·삿소롱고·마르모라다" }
+        ],
+        lifts: LIFTS_GARDENA_DAY,
+        notes: [
+          { t: "세체다는 <b>탑승 시간을 미리 예약</b>해야 합니다. 시우시·콜포스코 구간은 내부 스키리프트까지 이어서 탈 수 있습니다." },
+          { t: "이날 밤 숙박지는 콜포스코 또는 아랍바입니다." }
+        ]
+      },
+      {
+        n: "3일차",
+        route: "팔자레고 고개 → 라가주오이 → 친퀘토리 → (토파나) → 코르티나담페초",
+        sum: "€103",
+        maps: [
+          { img: "img/dolo_route_last_drive.jpg", cap: "숙소(아랍바·콜포스코)에서 아랍바·포르도이를 거쳐 팔자레고 고개로 내려와 코르티나담페초로 돌아오는 동선" },
+          { img: "img/dolo_route_last_pan.jpg", cap: "마지막 날 탈 수 있는 케이블카 — 1 토파나 · 2 라가주오이 · 3 친퀘토리" },
+          { img: "img/dolo_route_last_illu.jpg", cap: "팔자레고·토파나 권역 안내도 — 라가주오이·친퀘토리·토파나 디 메초로 오르는 케이블카" }
+        ],
+        lifts: LIFTS_LAST_DAY,
+        notes: [
+          { t: "<b>토파나</b>는 케이블카를 <b>2회 환승</b>해 오르는 데만 30~40분, 총 소요 시간이 <b>약 2시간 이상</b>입니다. 3일차는 13:00 코르티나담페초 종료 일정이라 토파나까지 오르면 시간이 빠듯합니다. <b>현지 가이드와 상담</b>해 라가주오이·친퀘토리 순서와 토파나 탑승 여부를 조율합니다.", warn: true },
+          { t: "<b>마지막 밤 숙박지</b>는 아랍바(Arabba) 또는 콜포스코(Colfosco)입니다. 이 숙소에서 출발해 팔자레고 고개를 거쳐 코르티나담페초로 내려옵니다." }
+        ]
+      }
+    ],
+    foot: "모든 일정은 현지에서 가이드와 참가자 여러분이 함께 상의하여 조정할 수 있으며, 개장 일자는 현지 사정에 따라 결정됩니다. 표의 요금은 개별 발권 기준 왕복 요금이고, 개장일·운영시간은 2027년 여름 기준으로 현지 사정에 따라 바뀔 수 있습니다."
+  },
+
+  dolo3: {
+    intro: "2박 3일 코스에 마르모라다와 발 가르데나 하루를 더한 4일의 실제 이동 동선입니다. 일차별 지도에 그날 탈 수 있는 케이블카·리프트 번호를 표시했고, 옆 표에 개별 왕복 요금과 개장일·운영시간을 원본 그대로 옮겼습니다.",
+    introSub: "요금은 1인 왕복 기준입니다. 6월 중순 이전 출발 회차는 개장일이 늦은 리프트가 있어 현지에서 코스가 조정됩니다.",
+    pass: {
+      eyebrow: "UNLIMITED LIFT PASS · 2종 무제한",
+      title: "개별 발권하면 1인당 €709 — 이 전 구간을 2종 무제한 패스로",
+      desc: "수퍼 썸머 카드(SuperSummer) + 발 가르데나 카드(Val Gardena)를 1인당 각 1장씩 전원 제공합니다. 아래 일차별 요금을 하루 한 번씩만 탑승해도 €709이고, 패스로는 오르내릴 때마다 다시 탈 수 있습니다.",
+      cards: [
+        { t: "수퍼 썸머 카드", d: "SuperSummer · 코르티나담페초 권역 (마르모라다·팔로리아·크리스탈로·토파나·라가주오이·친퀘토리 등)" },
+        { t: "발 가르데나 카드", d: "Val Gardena · 가르데나 계곡 권역 (세체다·콜 라이저·알페 디 시우시·콤파치 등)" }
+      ],
+      stats: [
+        { v: "€709", l: "개별 발권 시 합계 · 3박 4일" },
+        { v: "2종", l: "수퍼 썸머 + 발 가르데나" },
+        { v: "각 1장", l: "1인당 전원 제공" }
+      ]
+    },
+    days: [
+      {
+        n: "1일차",
+        route: "코르티나담페초 → 미주리나 호수 → 크리스탈로 → 트레치메 라바레도",
+        sum: "€56 · 셔틀 제외",
+        maps: [
+          { img: "img/dolo_route_d1.jpg", cap: "1일차 3D 동선 — 1 팔로리아(코르티나담페초) · 2 크리스탈로(리오 제레–손 포르카) · 6 트레치메 셔틀버스 승차장 · 7 아우론조 산장 2,333m" },
+          { img: "img/dolo_route_d1_trecime.jpg", cap: "트레치메 권역 안내도 — 코르티나담페초·미주리나 호수·아우론조 산장 위치" }
+        ],
+        lifts: LIFTS_TRECIME_DAY,
+        notes: [
+          { t: "아우론조 산장(2,333m)은 트레치메 3형제봉 트레킹 출발점입니다. 화장실은 유료이고 식당이 있으며, 왕복 셔틀버스 20유로는 <b>투어비에 포함</b>되어 있습니다." }
+        ]
+      },
+      {
+        n: "2일차",
+        route: "코르티나담페초 → 마르모라다 → 포르도이 → 삿소롱고 → 알타 바디아",
+        sum: "€183",
+        maps: [
+          { img: "img/dolo_route_d2_marmolada.jpg", cap: "2일차 3D 동선 — 1 마르모라다 · 2 포르도이 · 3 삿소롱고 흰바구니 · 4 콜포스코 · 5 콜프라다" }
+        ],
+        lifts: [
+          { n: "1", name: "마르모라다", en: "Marmolada", fare: "40€", open: "6월 12일부터", time: "09:00–16:30" },
+          { n: "2", name: "포르도이 고개", en: "Passo Pordoi", fare: "30€", open: "5월 23일부터", time: "09:00–17:00" },
+          { n: "3", name: "삿소롱고 흰바구니 케이블카", en: "Forcella Sassolungo", fare: "45€", open: "6월 6일부터", time: "08:15–17:00" },
+          { n: "4", name: "알타 바디아 콜포스코", en: "Colfosco", fare: "16.50€", open: "6월 13일부터", time: "08:30–17:30" },
+          { n: "5", name: "알타 바디아 콜프라다", en: "Col Pradat", fare: "16.00€", open: "개장일 미정", time: "" },
+          { sub: true, name: "콜포스코 플랜스", en: "Plans", fare: "17.00€", open: "개장일 미정", time: "" },
+          { sub: true, name: "콜포스코 프라라", en: "Prara", fare: "18.50€", open: "개장일 미정", time: "" }
+        ],
+        notes: [
+          { t: "마르모라다(3,343m)는 케이블카 2회 환승으로 푼타 로카까지 오르는 날입니다. 오후에는 포르도이·삿소롱고를 거쳐 알타 바디아로 내려옵니다." },
+          { t: "이날 밤 숙박지는 콜포스코 또는 아랍바입니다." }
+        ]
+      },
+      {
+        n: "3일차",
+        route: "세체다 → 알페 디 시우시 → 알타 바디아 (발 가르데나 하루)",
+        sum: "€367",
+        maps: [
+          { img: "img/dolo_route_d3_gardena.jpg", cap: "3일차 3D 동선 — 1 포르도이 · 2 삿소롱고 흰바구니 · 3 세체다 · 4 콜 라이저 · 5 알페 디 시우시 · 6 콤파치 · 7–8 콜포스코·알타 바디아" },
+          { img: "img/dolo_route_gardena.jpg", cap: "발 가르데나 세체다·알페 디 시우시 권역 안내도 — 셀라·삿소롱고·마르모라다" }
+        ],
+        lifts: LIFTS_GARDENA_DAY,
+        notes: [
+          { t: "세체다는 <b>탑승 시간을 미리 예약</b>해야 합니다. 시우시·콜포스코 구간은 내부 스키리프트까지 이어서 탈 수 있습니다." },
+          { t: "이날 밤 숙박지는 콜포스코 또는 아랍바입니다. 하루 일정이 가장 긴 날(약 11시간)입니다." }
+        ]
+      },
+      {
+        n: "4일차",
+        route: "알타 바디아 → 팔자레고 고개 → 라가주오이 → 친퀘토리 → (토파나) → 코르티나담페초",
+        sum: "€103",
+        maps: [
+          { img: "img/dolo_route_last_drive.jpg", cap: "숙소(아랍바·콜포스코)에서 아랍바·포르도이를 거쳐 팔자레고 고개로 내려와 코르티나담페초로 돌아오는 동선" },
+          { img: "img/dolo_route_last_pan.jpg", cap: "마지막 날 탈 수 있는 케이블카 — 1 토파나 · 2 라가주오이 · 3 친퀘토리" },
+          { img: "img/dolo_route_last_illu.jpg", cap: "팔자레고·토파나 권역 안내도 — 라가주오이·친퀘토리·토파나 디 메초로 오르는 케이블카" }
+        ],
+        lifts: LIFTS_LAST_DAY,
+        notes: [
+          { t: "<b>토파나</b>는 케이블카를 <b>2회 환승</b>해 오르는 데만 30~40분, 총 소요 시간이 <b>약 2시간 이상</b>입니다. 4일차는 13:00 코르티나담페초 종료 일정이라 토파나까지 오르면 시간이 빠듯합니다. <b>현지 가이드와 상담</b>해 라가주오이·친퀘토리 순서와 토파나 탑승 여부를 조율합니다.", warn: true },
+          { t: "<b>마지막 밤 숙박지</b>는 아랍바(Arabba) 또는 콜포스코(Colfosco)입니다. 이 숙소에서 출발해 팔자레고 고개를 거쳐 코르티나담페초로 내려옵니다." }
+        ]
+      }
+    ],
+    foot: "모든 일정은 현지에서 가이드와 참가자 여러분이 함께 상의하여 조정할 수 있으며, 개장 일자는 현지 사정에 따라 결정됩니다. 표의 요금은 개별 발권 기준 왕복 요금이고, 개장일·운영시간은 2027년 여름 기준으로 현지 사정에 따라 바뀔 수 있습니다."
+  }
+};
+
 let currentProd = 'balkan';
 
 function renderProduct(key) {
@@ -1786,6 +2138,9 @@ function renderProduct(key) {
   document.querySelectorAll('.prod-tab').forEach(b => {
     b.classList.toggle('active', b.dataset.prod === key);
   });
+
+  const navLifts = document.getElementById('navLifts');
+  if (navLifts) navLifts.style.display = DOLO_LIFTS[key] ? '' : 'none';
 
   document.getElementById('heroSection').innerHTML = `
     <img class="hero-bg" src="${p.heroImg}" alt="${p.heroAlt}">
@@ -1902,6 +2257,59 @@ function renderProduct(key) {
       `).join('')}
     </div>
   `;
+
+  const lf = DOLO_LIFTS[key];
+  document.getElementById('lifts').innerHTML = lf ? `
+    <div class="sec-head">
+      <h2 class="sec-title">🚡 일차별 동선 지도 · 탑승 케이블카/리프트</h2>
+      <span class="sec-sub">개별 요금은 1인 왕복 기준 · 지도를 누르면 크게 볼 수 있습니다</span>
+    </div>
+    <div class="lift-intro">
+      ${lf.intro}
+      <div class="li-sub">${lf.introSub}</div>
+    </div>
+    <div class="pass-band">
+      <div class="pass-eyebrow">${lf.pass.eyebrow}</div>
+      <div class="pass-title">${lf.pass.title}</div>
+      <div class="pass-desc">${lf.pass.desc}</div>
+      <div class="pass-chips">
+        ${lf.pass.cards.map(c => `<div class="pass-chip"><b>${c.t}</b><span>${c.d}</span></div>`).join('')}
+      </div>
+      <div class="pass-stats">
+        ${lf.pass.stats.map(s => `<div class="pass-stat"><b>${s.v}</b><span>${s.l}</span></div>`).join('')}
+      </div>
+    </div>
+    ${lf.days.map(d => `
+      <div class="lift-day">
+        <div class="lift-day-head">
+          <span class="lift-day-num">${d.n}</span>
+          <span class="lift-day-route">${d.route}</span>
+          <span class="lift-sum">개별 발권 시 ${d.sum}</span>
+        </div>
+        <div class="lift-day-body">
+          <div class="lift-maps">
+            ${d.maps.map(m => `<figure class="lift-map"><img src="${m.img}" alt="${m.cap}" loading="lazy" onclick="openLightbox('${m.img}')"><figcaption>${m.cap}</figcaption></figure>`).join('')}
+          </div>
+          <div class="lift-table-wrap">
+            <table class="lift-table">
+              <colgroup><col class="c-name"><col class="c-fare"><col class="c-hrs"></colgroup>
+              <thead><tr><th>케이블카 · 리프트</th><th>왕복</th><th>개장일 · 운영시간</th></tr></thead>
+              <tbody>
+                ${d.lifts.map(l => `
+                  <tr${l.sub ? ' class="sub"' : ''}>
+                    <td class="lt-name">${l.n ? `<span class="lt-num">${l.n}</span>` : ''}${l.name}${l.tag ? `<span class="lt-tag">${l.tag}</span>` : ''}${l.en ? `<span class="lt-en">${l.en}</span>` : ''}</td>
+                    <td class="lt-fare">${l.fare || '–'}</td>
+                    <td class="lt-hrs">${l.open ? `<span>${l.open}</span>` : ''}${l.time ? `<span>${l.time}</span>` : ''}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+            ${d.notes ? d.notes.map(nt => `<div class="lift-note${nt.warn ? ' warn' : ''}">${nt.t}</div>`).join('') : ''}
+          </div>
+        </div>
+      </div>
+    `).join('')}
+    <div class="lift-foot">※ ${lf.foot}</div>
+  ` : '';
 
   document.getElementById('itinerary').innerHTML = `
     <div class="sec-head">
@@ -2055,9 +2463,9 @@ function renderProduct(key) {
     </div>
   ` : '';
 
-  ['sched', 'guide', 'faq', 'review'].forEach(id => {
+  ['sched', 'lifts', 'guide', 'faq', 'review'].forEach(id => {
     const el = document.getElementById(id);
-    const on = (id === 'guide') ? !!(p.meeting || p.price) : !!p[id];
+    const on = (id === 'guide') ? !!(p.meeting || p.price) : (id === 'lifts' ? !!DOLO_LIFTS[key] : !!p[id]);
     el.style.display = on ? '' : 'none';
   });
 
