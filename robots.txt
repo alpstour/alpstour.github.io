@@ -1,0 +1,63 @@
+# www.alpstour.kr — 주식회사 알프스투어
+# 검색엔진과 AI 에이전트 모두에게 사이트 전체 열람을 허용합니다.
+# AI 에이전트용 구조화 문서: https://www.alpstour.kr/llms.txt , https://www.alpstour.kr/llms-full.txt
+
+User-agent: *
+Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+# 검색엔진
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: NaverBot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# AI 검색·답변 엔진
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# 사이트맵
+Sitemap: https://www.alpstour.kr/sitemap.xml
