@@ -91,9 +91,13 @@
   }
   .brand-logo { height: 50px; width: auto; flex-shrink: 0; }
   @media (min-width: 760px) { .brand-logo { height: 58px; } }
-  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-  .brand-ko { font-size: 16px; }
-  .brand-en { font-size: 10px; letter-spacing: 0.14em; opacity: 0.78; font-weight: 500; }
+  .brand-text { display: flex; flex-direction: column; justify-content: center; line-height: 1; }
+  .brand-ko { font-size: 23px; font-weight: 800; letter-spacing: -0.01em; color: #EDFBF2; }
+  .brand-en { margin-top: 4px; font-size: 9px; font-weight: 600; letter-spacing: 0.32em; color: rgba(198,235,213,0.92); }
+  @media (max-width: 759px) {
+    .brand-ko { font-size: 19px; }
+    .brand-en { margin-top: 3px; font-size: 7.6px; letter-spacing: 0.28em; }
+  }
   .nav-links {
     display: none;
     gap: 22px;
@@ -280,6 +284,22 @@
   .poster-card { text-align: center; padding: 12px; }
   .poster-img { max-width: 520px; width: 100%; margin: 0 auto; border-radius: 10px; cursor: zoom-in; box-shadow: 0 6px 20px rgba(20,40,30,0.12); }
   .poster-cap { margin-top: 10px; font-size: 12.5px; color: var(--text-muted); }
+  .poster-dl {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 9px 18px;
+    border: 1.5px solid var(--forest);
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--forest);
+    background: #fff;
+    text-decoration: none;
+    transition: all 0.18s ease;
+  }
+  .poster-dl:hover { background: var(--forest); color: #fff; }
 
   /* Hero */
   .hero {
@@ -1565,6 +1585,10 @@
   <div class="topbar-inner">
     <div class="brand">
       <img class="brand-logo" src="img/logo_symbol.png" alt="알프스투어 ALPS TOUR" width="58" height="58" fetchpriority="high">
+      <span class="brand-text">
+        <span class="brand-ko">알프스투어</span>
+        <span class="brand-en">ALPS TOUR</span>
+      </span>
     </div>
     <nav class="nav-links">
       <a href="#overview">상품개요</a>
@@ -1836,6 +1860,9 @@ const PRODUCTS = {
     heroAlt: "두브로브니크 성벽과 아드리아해",
     badge: "2027.05.04(화) 단 1회 출발 · 19박 20일",
     title: "발칸 8개국 육로 종주",
+    poster: "img/poster_balkan_8_20d.png",
+    posterCap: "2027년 5월 4일 단 1회 출발 · 발칸 8개국 19박 20일 — 1인 850만 원 · 최소 출발 4명 · 국경 7회 (누르면 크게)",
+    posterFile: "알프스투어_발칸8개국_20일_한장일정표.png",
     sub: "슬로베니아 류블랴나에서 그리스 아테네까지 3,370km.<br>유네스코 세계유산 10곳과 5월 초에 실제로 걸을 수 있는 트레킹 6코스를 이었습니다.",
     specs: [
       { l: "행사 인원", v: "최소 출발 4명 · 최대 12명 소그룹" },
@@ -1999,6 +2026,9 @@ const PRODUCTS = {
     heroAlt: "키르기스스탄 알라이 계곡과 파미르-알라이 설산",
     badge: "2027.07.01(목) 단 1회 출발 · 13박 14일",
     title: "키르기스스탄 아라콜 · 레닌봉",
+    poster: "img/poster_kyrgyzstan_14d.png",
+    posterCap: "2027년 7월 1일 단 1회 출발 · 키르기스스탄 13박 14일 — 1인 670만 원 · 최소 출발 6명 · 레닌봉 4,100m (누르면 크게)",
+    posterFile: "알프스투어_키르기스스탄_14일_한장일정표.png",
     sub: "톈산의 청록 빙하호 아라콜 패스(3,900m)부터 파미르 레닌봉 베이스캠프(4,100m 전망대)까지.<br>단계별 고소적응과 유목민 유르트 체험을 한 여정에 담았습니다.",
     specs: [
       { l: "행사 인원", v: "최소 출발 6명 · 최대 12명 소그룹" },
@@ -2142,6 +2172,9 @@ const PRODUCTS = {
     },
     badge: "2027년 6~8월 · 2박 3일 15회차",
     title: "돌로미티 2박 3일",
+    poster: "img/poster_dolomiti_2n3d.png",
+    posterCap: "2027년 6월 8일 ~ 8월 2일 15회차 · 돌로미티 2박 3일 — 1인 77만 원 + 현지 €900 · 리프트 패스 2종 무제한 · 최소 출발 4명 (누르면 크게)",
+    posterFile: "알프스투어_돌로미티_2박3일_한장일정표.png",
     overviewTitle: "🗺️ 여정 개요",
     sub: "단기 현지 조인 투어 중 가장 넓은 돌로미티 동선! 코르티나담페초에서 만나 트레치메, 세체다, 알페 디 시우시까지 누비는 3일.<br>전용 차량·한국어 가이드와 함께 <strong>수퍼 썸머 카드(SuperSummer) + 발 가르데나 카드(Val Gardena) 2종 무제한 리프트 패스</strong>를 1인당 각 1장씩 제공합니다.<br><strong>4~6명 친구·부부·가족 모임은 원하는 날짜·코스로 단독 맞춤 일정</strong>이 가능하고, <strong>50·60·70대 중장년층</strong>도 운전·렌터카 부담 없이 편하게 다녀옵니다.",
     specs: [
@@ -2321,6 +2354,9 @@ const PRODUCTS = {
     },
     badge: "2027년 6~7월 · 3박 4일 5회차",
     title: "돌로미티 3박 4일",
+    poster: "img/poster_dolomiti_3n4d.png",
+    posterCap: "2027년 6월 18일 ~ 7월 30일 금요일 5회차 · 돌로미티 3박 4일 — 1인 95만 원 + 현지 €950 · 마르모라다 포함 (누르면 크게)",
+    posterFile: "알프스투어_돌로미티_3박4일_한장일정표.png",
     overviewTitle: "🗺️ 여정 개요",
     sub: "2박 3일 코스에 마르모라다(3,343m)와 세체다·알타 바디아 하루를 더한 4일.<br>하루에 한 권역씩, 전용 차량과 한국어 가이드로 여유롭게 돕니다.<br><strong>4~6명 친구·부부·가족 모임은 원하는 날짜·코스로 단독 맞춤 일정</strong>이 가능하고, <strong>50·60·70대 중장년층</strong>도 운전·렌터카 부담 없이 편하게 다녀옵니다.",
     specs: [
@@ -2718,8 +2754,9 @@ const PRODUCTS = {
       { img: "img/kz_karynzharyk.jpg", t: "카린자릭 분지", d: "소금 분지에 솟은 삼형제 봉 · 9일차" },
       { img: "img/kz_caspian.jpg", t: "카스피해 악타우", d: "세계 최대 호수의 해변 도시 · 5·10일차" }
     ],
-    poster: "img/kazakhstan_thumb.png",
-    posterCap: "2027년 4월 20일 · 5월 10일 출발 카자흐스탄 12일 상품 포스터 (누르면 크게)",
+    poster: "img/poster_kazakhstan_12d.png",
+    posterCap: "2027년 4월 20일 · 5월 10일 출발 카자흐스탄 알마티 + 악타우 12일 — 1인 550만 원 · 최소 출발 6명 · 사막 캠프 4박 (누르면 크게)",
+    posterFile: "알프스투어_카자흐스탄_알마티악타우_12일_한장일정표.png",
     trekTitle: "🏜️ 이 상품이 특별한 이유",
     trekSub: "한 상품에 두 개의 카자흐스탄 — 설산 호수와 사막",
     treks: [
@@ -2814,6 +2851,9 @@ const PRODUCTS = {
     heroAlt: "스바네티 우쉬굴리의 스반 타워와 쉬카라산",
     badge: "2027.07.24(토) · 08.14(토) 2회차 출발 · 11박 12일",
     title: "조지아 대일주 트레킹 12일",
+    poster: "img/poster_georgia_12d.png",
+    posterCap: "2027년 7월 24일 · 8월 14일 2회차 · 조지아 대일주 트레킹 12일 — 1인 590만 원(권장가) · 최소 출발 6명 · 4성 호텔 (누르면 크게)",
+    posterFile: "알프스투어_조지아_대일주12일_한장일정표.png",
     overviewTitle: "🗺️ 여정 개요 및 동선 지도",
     sub: "카헤티 사막 수도원에서 코카서스 최고봉 아래 스바네티, 흑해 바투미까지.<br>12일 가운데 <strong>5일은 걷는</strong> 트레킹 상품입니다. 스바네티 3박 · 4x4 3회 · 전 일정 4성 호텔.",
     specs: [
@@ -2956,6 +2996,9 @@ const PRODUCTS = {
     heroAlt: "카즈베기 게르게티 삼위일체 교회와 카즈베크산",
     badge: "2027.04.05(월) · 08.01(일) 2회차 출발 · 10박 11일",
     title: "코카 3국 + 두바이 11일간",
+    poster: "img/poster_caucasus_dubai_11d.png",
+    posterCap: "2027년 4월 5일 · 8월 1일 2회차 · 코카 3국 + 두바이 11일 — 1인 490만 원 · 최소 출발 8명 · 국경 3회 (누르면 크게)",
+    posterFile: "알프스투어_코카3국_두바이_11일_한장일정표.png",
     overviewTitle: "🗺️ 여정 개요 및 동선 지도",
     sub: "아제르바이잔 바쿠에서 조지아 트빌리시·카즈베기, 아르메니아 예레반까지.<br>육로로 국경을 세 번 넘고, 돌아오는 길에 <strong>두바이 반나절 자유관광</strong>을 넣었습니다.",
     specs: [
@@ -3417,8 +3460,9 @@ function renderProduct(key) {
       <span class="sec-sub">이미지를 누르면 크게 볼 수 있습니다</span>
     </div>
     <div class="card poster-card">
-      <img class="poster-img" src="${p.poster}" alt="${p.posterCap || p.title}" onclick="openLightbox('${p.poster}')">
+      <img class="poster-img" src="${p.poster}" alt="${p.posterCap || p.title}" onclick="openLightbox('${p.poster}')" loading="lazy" decoding="async">
       <div class="poster-cap">${p.posterCap || ''}</div>
+      <a class="poster-dl" href="${p.poster}" download="${p.posterFile || '알프스투어_한장으로보는일정표.png'}">⬇ 한 장 일정표 이미지 다운로드</a>
     </div>` : ''}
   `;
 
