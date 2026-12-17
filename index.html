@@ -89,6 +89,8 @@
     font-weight: 700;
     letter-spacing: -0.02em;
   }
+  .brand-logo { height: 50px; width: auto; flex-shrink: 0; }
+  @media (min-width: 760px) { .brand-logo { height: 58px; } }
   .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
   .brand-ko { font-size: 16px; }
   .brand-en { font-size: 10px; letter-spacing: 0.14em; opacity: 0.78; font-weight: 500; }
@@ -1562,7 +1564,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <img src="img/logo_label.jpg" alt="알프스투어 ALPS TOUR" style="height:36px; width:auto; border-radius:8px; background:#fff; padding:3px 8px;">
+      <img class="brand-logo" src="img/logo_symbol.png" alt="알프스투어 ALPS TOUR" width="58" height="58" fetchpriority="high">
     </div>
     <nav class="nav-links">
       <a href="#overview">상품개요</a>
