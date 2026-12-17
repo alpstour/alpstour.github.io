@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <!-- www.alpstour.kr 은 한 장짜리 정적 페이지입니다.
-       상품 7개와 일정·가격·FAQ는 같은 페이지의 구획(#overview, #sched, #itinerary, #incexc, #faq, #inquiry)으로
+       상품 8개와 일정·가격·FAQ는 같은 페이지의 구획(#overview, #sched, #itinerary, #incexc, #faq, #inquiry)으로
        들어 있어, 검색엔진에는 아래 대표 URL 하나만 제출합니다.
        각 구획의 내용은 https://www.alpstour.kr/llms-full.txt 에 정리되어 있습니다. -->
   <url>
     <loc>https://www.alpstour.kr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -44,6 +44,26 @@
       <image:loc>https://www.alpstour.kr/img/georgia_ushguli.jpg</image:loc>
       <image:title>조지아 스바네티 우쉬굴리 스반 타워</image:title>
       <image:caption>2027년 7·8월 조지아 대일주 트레킹 12일</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.alpstour.kr/img/caucasus_hero.jpg</image:loc>
+      <image:title>조지아 카즈베기 게르게티 삼위일체 교회</image:title>
+      <image:caption>2027년 4·8월 코카서스 3국 · 두바이 11일</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.alpstour.kr/img/caucasus_baku.jpg</image:loc>
+      <image:title>아제르바이잔 바쿠 구시가지와 메이든타워</image:title>
+      <image:caption>코카서스 3국 · 두바이 11일 2일차 바쿠</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.alpstour.kr/img/caucasus_khorvirap.jpg</image:loc>
+      <image:title>아르메니아 코르비랍 수도원과 아라라트산</image:title>
+      <image:caption>코카서스 3국 · 두바이 11일 6일차 예레반</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.alpstour.kr/img/caucasus_dubai.jpg</image:loc>
+      <image:title>두바이 스카이라인</image:title>
+      <image:caption>코카서스 3국 · 두바이 11일 10일차 두바이 자유관광</image:caption>
     </image:image>
   </url>
 </urlset>
