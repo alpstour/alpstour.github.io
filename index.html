@@ -629,6 +629,18 @@
   .po-price { display: block; font-size: 13px; font-weight: 800; margin-top: 5px; word-break: keep-all; }
   .po-price small { font-weight: 600; font-size: 11.5px; opacity: 0.85; }
   .po-note { display: block; font-size: 11px; line-height: 1.5; opacity: 0.84; margin-top: 4px; word-break: keep-all; }
+  .po-inc {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: #14382A;
+    background: #F2D9A0;
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-top: 5px;
+    word-break: keep-all;
+  }
 
   .lift-day {
     background: var(--surface);
@@ -3222,8 +3234,8 @@ const DOLO_LIFTS = {
       title: "개별 발권하면 1인당 €526 — 이 전 구간을 2종 무제한 패스로",
       desc: "수퍼 썸머 카드(SuperSummer) + 발 가르데나 카드(Val Gardena)를 1인당 각 1장씩 전원 제공합니다. 아래 일차별 요금을 하루 한 번씩만 탑승해도 €526이고, 패스로는 오르내릴 때마다 다시 탈 수 있습니다.",
       cards: [
-        { t: "수퍼 썸머 카드", d: "SuperSummer · 코르티나담페초 권역 (팔로리아·크리스탈로·토파나·라가주오이·친퀘토리 등)" },
-        { t: "발 가르데나 카드", d: "Val Gardena · 가르데나 계곡 권역 (세체다·콜 라이저·알페 디 시우시·콤파치 등)" }
+        { t: "수퍼 썸머 카드", d: "SuperSummer · 코르티나담페초 권역 (팔로리아·크리스탈로·토파나·라가주오이·친퀘토리 등) + 알페 디 시우시·콤파치" },
+        { t: "발 가르데나 카드", d: "Val Gardena · 가르데나 계곡 권역 (세체다·콜 라이저 등)" }
       ],
       stats: [
         { v: "€526", l: "개별 발권 시 합계 · 2박 3일" },
@@ -3235,6 +3247,7 @@ const DOLO_LIFTS = {
           name: "Dolomiti Supersummer 카드",
           url: "https://www.dolomitisuperski.com/en/plan-and-book/lift-pass",
           price: "1일 €67 · 3/4일 €145 · 5/7일 €185 <small>(시즌 €415)</small>",
+          inc: "✓ 알페 디 시우시·콤파치 포함",
           note: "세체다(Seceda) 리프트 3곳(Ortisei–Furnes, Furnes–Seceda, Fermeda)은 Dolomiti Supersummer 패스 제외"
         },
         {
@@ -3300,8 +3313,8 @@ const DOLO_LIFTS = {
       title: "개별 발권하면 1인당 €709 — 이 전 구간을 2종 무제한 패스로",
       desc: "수퍼 썸머 카드(SuperSummer) + 발 가르데나 카드(Val Gardena)를 1인당 각 1장씩 전원 제공합니다. 아래 일차별 요금을 하루 한 번씩만 탑승해도 €709이고, 패스로는 오르내릴 때마다 다시 탈 수 있습니다.",
       cards: [
-        { t: "수퍼 썸머 카드", d: "SuperSummer · 코르티나담페초 권역 (마르모라다·팔로리아·크리스탈로·토파나·라가주오이·친퀘토리 등)" },
-        { t: "발 가르데나 카드", d: "Val Gardena · 가르데나 계곡 권역 (세체다·콜 라이저·알페 디 시우시·콤파치 등)" }
+        { t: "수퍼 썸머 카드", d: "SuperSummer · 코르티나담페초 권역 (마르모라다·팔로리아·크리스탈로·토파나·라가주오이·친퀘토리 등) + 알페 디 시우시·콤파치" },
+        { t: "발 가르데나 카드", d: "Val Gardena · 가르데나 계곡 권역 (세체다·콜 라이저 등)" }
       ],
       stats: [
         { v: "€709", l: "개별 발권 시 합계 · 3박 4일" },
@@ -3313,6 +3326,7 @@ const DOLO_LIFTS = {
           name: "Dolomiti Supersummer 카드",
           url: "https://www.dolomitisuperski.com/en/plan-and-book/lift-pass",
           price: "1일 €67 · 3/4일 €145 · 5/7일 €185 <small>(시즌 €415)</small>",
+          inc: "✓ 알페 디 시우시·콤파치 포함",
           note: "세체다(Seceda) 리프트 3곳(Ortisei–Furnes, Furnes–Seceda, Fermeda)은 Dolomiti Supersummer 패스 제외"
         },
         {
@@ -3577,6 +3591,7 @@ function renderProduct(key) {
             <a class="pass-official-item" href="${o.url}" target="_blank" rel="noopener noreferrer">
               <span class="po-name"><span>${o.name}</span><span class="po-ext">공식 요금표 ↗</span></span>
               <span class="po-price">${o.price}</span>
+              ${o.inc ? `<span class="po-inc">${o.inc}</span>` : ''}
               <span class="po-note">${o.note}</span>
             </a>`).join('')}
         </div>
