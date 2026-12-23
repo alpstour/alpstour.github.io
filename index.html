@@ -88,7 +88,10 @@
     gap: 10px;
     font-weight: 700;
     letter-spacing: -0.02em;
+    cursor: pointer;
   }
+  .brand:hover .brand-ko { color: #FFFFFF; }
+  .brand:focus-visible { outline: 2px solid #FEE500; outline-offset: 4px; border-radius: 10px; }
   .brand-logo { height: 50px; width: auto; flex-shrink: 0; }
   @media (min-width: 760px) { .brand-logo { height: 58px; } }
   .brand-text { display: flex; flex-direction: column; justify-content: center; line-height: 1; }
@@ -99,9 +102,17 @@
     .brand-en { margin-top: 3px; font-size: 7.6px; letter-spacing: 0.28em; }
   }
   @media (max-width: 430px) {
-    .brand { gap: 8px; }
-    .brand-ko { font-size: 15.5px; }
+    .topbar-inner { padding: 9px 12px; gap: 8px; }
+    .brand { gap: 7px; min-width: 0; }
+    .brand-logo { height: 42px; }
+    .brand-text { white-space: nowrap; }
+    .brand-ko { font-size: 15px; white-space: nowrap; }
     .brand-en { margin-top: 2px; font-size: 6.4px; letter-spacing: 0.24em; }
+    .topbar-right { gap: 5px; }
+    .tel-stack { gap: 2px; }
+    .tel-pill { font-size: 11px; padding: 3px 8px; gap: 4px; }
+    .kakao-btn { height: 38px; padding: 0; }
+    .kakao-btn .kakao-logo { width: 38px; height: 38px; }
   }
   .nav-links {
     display: none;
@@ -140,18 +151,30 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    background: #FEE500;
-    color: #3C1E1E;
-    border-radius: 10px;
-    padding: 6px 10px;
+    gap: 4px;
+    flex-shrink: 0;
+    color: #FEE500;
+    border-radius: 12px;
+    padding: 0 2px;
     height: 44px;
     font-size: 12px;
     font-weight: 800;
+    line-height: 1.2;
     white-space: nowrap;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
   }
-  .kakao-btn:hover { filter: brightness(0.96); }
+  .kakao-btn .kakao-logo {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.25));
+  }
+  .kakao-btn .kakao-label { display: none; }
+  @media (min-width: 760px) { .kakao-btn .kakao-label { display: inline; } }
+  .kakao-btn:hover { transform: translateY(-1px); filter: brightness(0.95); }
+  .kakao-btn:active { transform: translateY(0); }
+  .kakao-btn:focus-visible { outline: 2px solid #FEE500; outline-offset: 3px; }
   @media (min-width: 900px) { .nav-links { display: flex; gap: 18px; } }
 
   /* Product Switcher Bar — 5개 상품 (1·2·3 주력 크게 / 4·5 작게) */
@@ -1659,13 +1682,13 @@
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand">
+    <a class="brand" href="#top" onclick="return goHome(event)" aria-label="알프스투어 홈으로 이동" title="처음 화면으로">
       <img class="brand-logo" src="img/logo_symbol.png" alt="알프스투어 ALPS TOUR" width="58" height="58" fetchpriority="high">
       <span class="brand-text">
         <span class="brand-ko">알프스투어</span>
         <span class="brand-en">ALPS TOUR</span>
       </span>
-    </div>
+    </a>
     <nav class="nav-links">
       <a href="#overview">상품개요</a>
       <a href="#sched">출발일정</a>
@@ -1680,11 +1703,12 @@
         <a class="tel-pill" href="tel:027525800">📞 02-752-5800</a>
         <a class="tel-pill" href="tel:01056405683">📱 010-5640-5683</a>
       </div>
-      <a class="kakao-btn" href="https://open.kakao.com/o/sDziFw1i" target="_blank" rel="noopener noreferrer" title="카카오톡 1:1 상담" aria-label="카카오톡 1:1 상담">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 3C6.477 3 2 6.463 2 10.735c0 2.752 1.825 5.168 4.568 6.535-.153.553-.986 3.558-1.019 3.788 0 0-.02.167.088.231.108.064.235.015.235.015.31-.043 3.597-2.354 4.16-2.756.638.09 1.296.137 1.968.137 5.523 0 10-3.463 10-7.95C22 6.463 17.523 3 12 3z" fill="#3C1E1E"/>
+      <a class="kakao-btn" href="https://open.kakao.com/o/sDziFw1i" target="_blank" rel="noopener noreferrer" title="카카오톡 1:1 상담" aria-label="카카오톡 1:1 상담 열기">
+        <svg class="kakao-logo" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+          <path d="M22 4.5C11.8 4.5 3.5 10.9 3.5 18.8c0 4.9 3.2 9.2 8.1 11.9l-1.9 7.3c-.1.5.4.9.9.6l8.7-5.7c.9.1 1.8.2 2.7.2 10.2 0 18.5-6.4 18.5-14.3S32.2 4.5 22 4.5z" fill="#FEE500"/>
+          <text x="22" y="22.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="900" letter-spacing="0.2" fill="#3C1E1E">TALK</text>
         </svg>
-        <span>카톡</span>
+        <span class="kakao-label">카톡</span>
       </a>
     </div>
   </div>
@@ -4054,6 +4078,19 @@ document.querySelectorAll('.prod-tab').forEach(tab => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 });
+
+// 상단 로고 클릭 → 첫 상품(돌로미티 2박 3일) 탭·맨 위로 복귀
+function goHome(e) {
+  if (e) e.preventDefault();
+  renderProduct('dolo2');
+  const pp = document.querySelector('.prod-primary');
+  if (pp) pp.scrollLeft = 0;
+  const lb = document.getElementById('lightbox');
+  if (lb) lb.classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  return false;
+}
 
 function openLightbox(src) {
   document.getElementById('lbImg').src = src;
