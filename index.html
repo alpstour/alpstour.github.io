@@ -108,11 +108,6 @@
     .brand-text { white-space: nowrap; }
     .brand-ko { font-size: 15px; white-space: nowrap; }
     .brand-en { margin-top: 2px; font-size: 6.4px; letter-spacing: 0.24em; }
-    .topbar-right { gap: 5px; }
-    .tel-stack { gap: 2px; }
-    .tel-pill { font-size: 11px; padding: 3px 8px; gap: 4px; }
-    .kakao-btn { height: 38px; padding: 0; }
-    .kakao-btn .kakao-logo { width: 38px; height: 38px; }
   }
   .nav-links {
     display: none;
@@ -175,6 +170,13 @@
   .kakao-btn:hover { transform: translateY(-1px); filter: brightness(0.95); }
   .kakao-btn:active { transform: translateY(0); }
   .kakao-btn:focus-visible { outline: 2px solid #FEE500; outline-offset: 3px; }
+  @media (max-width: 430px) {
+    .topbar-right { gap: 5px; }
+    .tel-stack { gap: 2px; }
+    .tel-pill { font-size: 11px; padding: 3px 8px; gap: 4px; }
+    .kakao-btn { height: 38px; padding: 0; }
+    .kakao-btn .kakao-logo { width: 38px; height: 38px; }
+  }
   @media (min-width: 900px) { .nav-links { display: flex; gap: 18px; } }
 
   /* Product Switcher Bar — 5개 상품 (1·2·3 주력 크게 / 4·5 작게) */
